@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillSwap Hub | Personal Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/client/client_info.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="client-info-body main-body">
+    <div class="flex min-h-screen">
+        <!-- Mobile Header -->
+        <header class="md:hidden flex justify-between items-center p-4 bg-white/80 backdrop-blur-md shadow-sm z-50 w-full fixed top-0 left-0 right-0 border-b border-gray-200">
+            <div class="text-xl font-extrabold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">SkillSwap Hub</div>
+            <button id="mobile-menu-toggle" class="focus:outline-none p-2 rounded-full hover:bg-gray-100 transition">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Premium Sidebar -->
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+            <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+                <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+                    <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>SkillSwap Hub</span>
+                </div>
+                <nav class="space-y-2">
+                    <a href="{{ url_for('client_profile') }}" class="nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                    <a href="{{ url_for('client_info') }}" class="nav-link active"><i data-lucide="user-circle-2"></i> Personal Info</a>
+                    <a href="{{ url_for('client_connections') }}" class="nav-link"><i data-lucide="users"></i> Connections</a>
+                    <a href="{{ url_for('client_matches') }}" class="nav-link"><i data-lucide="git-pull-request"></i> Skill Matches</a>
+                    <a href="{{ url_for('client_requests') }}" class="nav-link"><i data-lucide="handshake"></i> Requests</a>
+                    <a href="{{ url_for('client_chat') }}" class="nav-link"><i data-lucide="message-circle"></i> Chats</a>
+                    <a href="{{ url_for('create_group') }}" class="nav-link"><i data-lucide="plus-circle"></i> Create Group</a>
+                    <a href="{{ url_for('global_chat') }}" class="nav-link"><i data-lucide="globe-2"></i> Community Chat</a>
+                    <a href="{{ url_for('learning_path_generator') }}" class="nav-link"><i data-lucide="sparkles"></i> AI Learning Path <span class="ml-auto text-[10px] bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded-full">AI</span></a>
+                </nav>
+                <div class="pt-8 mt-6 border-t border-white/10 text-xs text-gray-400">Secure skill exchange</div>
+            </aside>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 md:p-10 mt-16 md:mt-0 overflow-y-auto">
+            <div class="info-container">
+                <h2 class="info-title"><i data-lucide="badge-info" class="inline w-7 h-7 mr-2 text-indigo-500 -mt-1"></i> Personal Profile</h2>
+                
+                <!-- Profile photo section modern -->
+                <div class="flex flex-col md:flex-row items-center gap-8 profile-photo-block">
+                    <div class="photo-preview relative">
+                        {% if client.profile_photo %}
+                        <img src="{{ url_for('static', filename='uploads/profile_photos/' ~ client.profile_photo) }}"
+                            alt="Profile" class="rounded-full w-32 h-32 object-cover border-4 border-white shadow-xl" />
+                        {% else %}
+                        <div class="profile-placeholder rounded-full w-32 h-32 flex items-center justify-center text-white text-5xl font-bold shadow-xl">
+                            {{ client.name[0]|upper }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <form method="POST" action="{{ url_for('upload_profile_photo') }}" enctype="multipart/form-data" class="flex flex-wrap gap-3 items-center" id="upload-form">
+                            <div class="custom-file-upload">
+                                <label for="profile_photo" class="file-label cursor-pointer">
+                                    <i data-lucide="camera" class="w-4 h-4"></i> <span>Choose photo</span>
+                                </label>
+                                <input type="file" id="profile_photo" name="profile_photo" accept="image/*" class="file-input-hidden" />
+                            </div>
+                            <button type="submit" id="upload-btn" class="upload-btn"><i data-lucide="upload-cloud" class="w-4 h-4"></i> Upload</button>
+                        </form>
+                        {% if client.profile_photo %}
+                        <button id="remove-btn-trigger" class="remove-btn"><i data-lucide="trash-2" class="w-4 h-4"></i> Remove photo</button>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Client details with skill badges -->
+                <div class="client-details mt-6">
+                    <p><strong>Full name</strong> <span>{{ client.name }}</span></p>
+                    <p><strong>Age</strong> <span>{{ client.age }} years</span></p>
+                    <p><strong>Gender</strong> <span>{{ client.gender }}</span></p>
+                    <p><strong>Phone</strong> <span>{{ client.ph_no }}</span></p>
+                    <p><strong>Address</strong> <span>{{ client.address }}</span></p>
+                    <p><strong>Username</strong> <span>@{{ client.username }}</span></p>
+                    <p><strong>📖 Teaching Skills</strong> 
+                        <span>
+                            {% for skill in client.teach_skills.split(',') if skill.strip() %}
+                            <span class="skill-chip">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </span>
+                    </p>
+                    <p><strong>🎯 Learning Skills</strong> 
+                        <span>
+                            {% for skill in client.learn_skills.split(',') if skill.strip() %}
+                            <span class="skill-chip bg-indigo-100 text-indigo-800">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </span>
+                    </p>
+                </div>
+
+                <div class="edit-btn-wrap mt-8 flex justify-end">
+                    <a href="{{ url_for('client_edit_profile') }}" class="edit-btn"><i data-lucide="pen-line" class="w-4 h-4"></i> Edit Profile</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload error modal (glass) -->
+    <div id="upload-modal" class="fixed inset-0 modal-glass flex items-center justify-center z-50 transition-all duration-300 hidden">
+        <div id="upload-modal-box" class="modal-card bg-white rounded-2xl p-6 w-80 text-center transform transition-all duration-200 scale-95 opacity-0">
+            <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="alert-triangle" class="w-6 h-6 text-red-600"></i>
+            </div>
+            <h3 class="text-lg font-bold text-gray-800">No file selected</h3>
+            <p class="text-sm text-gray-500 my-2">Please choose a profile photo before uploading.</p>
+            <button id="close-upload-modal" class="mt-3 bg-indigo-600 text-white px-5 py-2 rounded-full text-sm font-medium w-full">Got it</button>
+        </div>
+    </div>
+
+    <!-- Confirm remove modal (premium) -->
+    <div id="remove-modal" class="fixed inset-0 modal-glass flex items-center justify-center z-50 hidden transition-all duration-300">
+        <div id="remove-modal-box" class="modal-card bg-white rounded-2xl p-6 w-80 text-center transform transition-all duration-200 scale-95 opacity-0">
+            <div class="w-12 h-12 rounded-full bg-rose-100 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="trash-2" class="w-6 h-6 text-rose-600"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Remove photo?</h3>
+            <p class="text-sm text-gray-500 my-2">This action will permanently delete your profile picture.</p>
+            <div class="flex gap-3 mt-4">
+                <button id="cancel-remove" class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-full font-medium">Cancel</button>
+                <button id="confirm-remove" class="flex-1 bg-rose-600 text-white py-2 rounded-full font-medium">Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // ---------- Mobile sidebar toggle ----------
+        const toggleBtn = document.getElementById('mobile-menu-toggle');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        if(toggleBtn && mobileSidebar) {
+            toggleBtn.addEventListener('click', () => {
+                mobileSidebar.classList.toggle('-translate-x-full');
+            });
+            document.addEventListener('click', (e) => {
+                if(window.innerWidth < 768 && !mobileSidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                    mobileSidebar.classList.add('-translate-x-full');
+                }
+            });
+        }
+
+        // ---------- Upload modal logic ----------
+        const uploadForm = document.getElementById('upload-form');
+        const fileInput = document.getElementById('profile_photo');
+        const uploadModal = document.getElementById('upload-modal');
+        const uploadModalBox = document.getElementById('upload-modal-box');
+        const closeModalBtn = document.getElementById('close-upload-modal');
+        
+        if(uploadForm) {
+            uploadForm.addEventListener('submit', function(e) {
+                if(!fileInput.files || fileInput.files.length === 0) {
+                    e.preventDefault();
+                    uploadModal.classList.remove('hidden');
+                    setTimeout(() => {
+                        uploadModalBox.classList.remove('scale-95', 'opacity-0');
+                        uploadModalBox.classList.add('scale-100', 'opacity-100');
+                    }, 20);
+                }
+            });
+        }
+        
+        function closeUploadModal() {
+            uploadModalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                uploadModal.classList.add('hidden');
+            }, 200);
+        }
+        if(closeModalBtn) closeModalBtn.addEventListener('click', closeUploadModal);
+        if(uploadModal) uploadModal.addEventListener('click', (e) => { if(e.target === uploadModal) closeUploadModal(); });
+        
+        // ---------- Remove photo advanced modal ----------
+        const removeBtnTrigger = document.getElementById('remove-btn-trigger');
+        const removeModal = document.getElementById('remove-modal');
+        const removeModalBox = document.getElementById('remove-modal-box');
+        const cancelRemove = document.getElementById('cancel-remove');
+        const confirmRemove = document.getElementById('confirm-remove');
+        
+        if(removeBtnTrigger) {
+            removeBtnTrigger.addEventListener('click', () => {
+                removeModal.classList.remove('hidden');
+                setTimeout(() => {
+                    removeModalBox.classList.remove('scale-95', 'opacity-0');
+                    removeModalBox.classList.add('scale-100', 'opacity-100');
+                }, 20);
+            });
+        }
+        
+        function closeRemoveModal() {
+            removeModalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                removeModal.classList.add('hidden');
+            }, 200);
+        }
+        
+        if(cancelRemove) cancelRemove.addEventListener('click', closeRemoveModal);
+        if(removeModal) removeModal.addEventListener('click', (e) => { if(e.target === removeModal) closeRemoveModal(); });
+        
+        if(confirmRemove) {
+            confirmRemove.addEventListener('click', function() {
+                // submit the removal form dynamically
+                const removeForm = document.createElement('form');
+                removeForm.method = 'POST';
+                removeForm.action = "{{ url_for('remove_profile_photo') }}";
+                document.body.appendChild(removeForm);
+                removeForm.submit();
+            });
+        }
+        
+        // Optional: file name preview enhancement (modern)
+        if(fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                const fileName = e.target.files[0]?.name;
+                const labelSpan = document.querySelector('.file-label span');
+                if(labelSpan && fileName) {
+                    labelSpan.innerText = fileName.length > 25 ? fileName.slice(0,20)+'...' : fileName;
+                } else if(labelSpan) {
+                    labelSpan.innerText = 'Choose photo';
+                }
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='js/client/client_info.js') }}"></script>
+</body>
+</html>

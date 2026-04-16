@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Client - SkillSwap Hub Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/edit_client.css') }}" />
+</head>
+
+<body class="edit-client-body">
+    <div class="edit-container">
+        <!-- Header Section -->
+        <div class="edit-header">
+            <div class="header-icon">
+                <i class="fas fa-user-edit"></i>
+            </div>
+            <div class="header-text">
+                <h1 class="edit-title">Edit Client</h1>
+                <p class="edit-subtitle">Update client information</p>
+            </div>
+        </div>
+
+        <!-- Form - IMPORTANT: This will submit to the correct Flask endpoint -->
+        <form method="POST" class="edit-form" id="editClientForm" action="{{ url_for('admin_edit_client', username=client.username) }}">
+            <div class="form-grid">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        Personal Information
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" name="name" value="{{ client.name }}" required class="form-input" 
+                               placeholder="Enter full name" id="nameInput">
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                Age
+                            </label>
+                            <input type="number" name="age" value="{{ client.age }}" required class="form-input" 
+                                   placeholder="Age" id="ageInput" min="18" max="100">
+                            <span class="field-error" id="ageError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-venus-mars"></i>
+                                Gender
+                            </label>
+                            <select name="gender" required class="form-input" id="genderSelect">
+                                <option value="Male" {% if client.gender == 'Male' %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if client.gender == 'Female' %}selected{% endif %}>Female</option>
+                                <option value="Other" {% if client.gender == 'Other' %}selected{% endif %}>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-address-card"></i>
+                        Contact Information
+                    </h3>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-id-card"></i>
+                            Aadhar Number
+                        </label>
+                        <input type="text" name="aadhar" value="{{ client.id }}" required class="form-input" 
+                               placeholder="12-digit Aadhar number" id="aadharInput" maxlength="12" pattern="[0-9]{12}">
+                        <span class="field-error" id="aadharError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-phone-alt"></i>
+                            Phone Number
+                        </label>
+                        <input type="tel" name="phone" value="{{ client.ph_no }}" required class="form-input" 
+                               placeholder="10-digit mobile number" id="phoneInput" maxlength="10" pattern="[0-9]{10}">
+                        <span class="field-error" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Address
+                        </label>
+                        <input type="text" name="address" value="{{ client.address }}" required class="form-input" 
+                               placeholder="Full address" id="addressInput">
+                        <span class="field-error" id="addressError"></span>
+                    </div>
+                </div>
+
+                <!-- Skills Information -->
+                <div class="form-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-code"></i>
+                        Skills Information
+                    </h3>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-chalkboard-user"></i>
+                            Skills to Teach
+                        </label>
+                        <input type="text" name="teach_skills" value="{{ client.teach_skills }}" class="form-input" 
+                               placeholder="e.g., Python, JavaScript, React" id="teachSkillsInput">
+                        <small class="input-hint">Separate multiple skills with commas</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-graduation-cap"></i>
+                            Skills to Learn
+                        </label>
+                        <input type="text" name="learn_skills" value="{{ client.learn_skills }}" class="form-input" 
+                               placeholder="e.g., Data Science, Machine Learning" id="learnSkillsInput">
+                        <small class="input-hint">Separate multiple skills with commas</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="form-actions">
+                <a href="{{ url_for('admin_clients') }}" class="btn btn-secondary" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    Cancel
+                </a>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-save"></i>
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Changes saved successfully!</span>
+    </div>
+
+    <!-- Unsaved Changes Warning Modal -->
+    <div id="unsavedModal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-icon warning">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 class="modal-title">Unsaved Changes</h3>
+            <p class="modal-message">You have unsaved changes. Are you sure you want to leave?</p>
+            <div class="modal-actions">
+                <button id="stayBtn" class="modal-btn primary">Stay</button>
+                <button id="leaveBtn" class="modal-btn danger">Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Edit Client Page JavaScript
+        (function() {
+            const form = document.getElementById('editClientForm');
+            const backBtn = document.getElementById('backBtn');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const unsavedModal = document.getElementById('unsavedModal');
+            let hasUnsavedChanges = false;
+            let leaveUrl = '';
+
+            // Track unsaved changes
+            function trackChanges() {
+                hasUnsavedChanges = true;
+            }
+
+            // Add change listeners to all form inputs
+            const allInputs = form?.querySelectorAll('input, select, textarea');
+            allInputs?.forEach(input => {
+                input.addEventListener('change', trackChanges);
+                input.addEventListener('input', trackChanges);
+            });
+
+            // Show toast message
+            function showToast(message, isError = false) {
+                toastMessage.textContent = message;
+                toast.classList.remove('hidden');
+                
+                if (isError) {
+                    toast.style.borderLeftColor = '#ef4444';
+                    toast.querySelector('i').className = 'fas fa-exclamation-circle';
+                    toast.querySelector('i').style.color = '#ef4444';
+                } else {
+                    toast.style.borderLeftColor = '#10b981';
+                    toast.querySelector('i').className = 'fas fa-check-circle';
+                    toast.querySelector('i').style.color = '#10b981';
+                }
+                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            }
+
+            // Form validation
+            function validateForm() {
+                let isValid = true;
+                
+                // Validate Name
+                const nameInput = document.getElementById('nameInput');
+                const nameError = document.getElementById('nameError');
+                if (!nameInput.value.trim()) {
+                    nameError.textContent = 'Name is required';
+                    nameInput.classList.add('error');
+                    isValid = false;
+                } else if (nameInput.value.length < 2) {
+                    nameError.textContent = 'Name must be at least 2 characters';
+                    nameInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    nameError.textContent = '';
+                    nameInput.classList.remove('error');
+                }
+                
+                // Validate Age
+                const ageInput = document.getElementById('ageInput');
+                const ageError = document.getElementById('ageError');
+                const ageNum = parseInt(ageInput.value);
+                if (!ageInput.value) {
+                    ageError.textContent = 'Age is required';
+                    ageInput.classList.add('error');
+                    isValid = false;
+                } else if (isNaN(ageNum) || ageNum < 18 || ageNum > 100) {
+                    ageError.textContent = 'Age must be between 18 and 100';
+                    ageInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    ageError.textContent = '';
+                    ageInput.classList.remove('error');
+                }
+                
+                // Validate Aadhar
+                const aadharInput = document.getElementById('aadharInput');
+                const aadharError = document.getElementById('aadharError');
+                if (!aadharInput.value) {
+                    aadharError.textContent = 'Aadhar number is required';
+                    aadharInput.classList.add('error');
+                    isValid = false;
+                } else if (!/^\d{12}$/.test(aadharInput.value)) {
+                    aadharError.textContent = 'Aadhar must be a 12-digit number';
+                    aadharInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    aadharError.textContent = '';
+                    aadharInput.classList.remove('error');
+                }
+                
+                // Validate Phone
+                const phoneInput = document.getElementById('phoneInput');
+                const phoneError = document.getElementById('phoneError');
+                if (!phoneInput.value) {
+                    phoneError.textContent = 'Phone number is required';
+                    phoneInput.classList.add('error');
+                    isValid = false;
+                } else if (!/^\d{10}$/.test(phoneInput.value)) {
+                    phoneError.textContent = 'Phone must be a 10-digit number';
+                    phoneInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    phoneError.textContent = '';
+                    phoneInput.classList.remove('error');
+                }
+                
+                // Validate Address
+                const addressInput = document.getElementById('addressInput');
+                const addressError = document.getElementById('addressError');
+                if (!addressInput.value.trim()) {
+                    addressError.textContent = 'Address is required';
+                    addressInput.classList.add('error');
+                    isValid = false;
+                } else if (addressInput.value.length < 5) {
+                    addressError.textContent = 'Address must be at least 5 characters';
+                    addressInput.classList.add('error');
+                    isValid = false;
+                } else {
+                    addressError.textContent = '';
+                    addressInput.classList.remove('error');
+                }
+                
+                return isValid;
+            }
+
+            // Handle form submission
+            form?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (!validateForm()) {
+                    showToast('Please fix the errors before submitting', true);
+                    return;
+                }
+                
+                // Show loading state
+                const submitBtn = document.getElementById('submitBtn');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                submitBtn.disabled = true;
+                
+                // Submit the form data via fetch (AJAX) for better UX
+                const formData = new FormData(form);
+                
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showToast('Client information updated successfully!');
+                        hasUnsavedChanges = false;
+                        // Redirect after 1.5 seconds
+                        setTimeout(() => {
+                            window.location.href = "{{ url_for('admin_clients') }}";
+                        }, 1500);
+                    } else {
+                        showToast(data.error || 'Error saving changes', true);
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('Network error. Please try again.', true);
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+            });
+
+            // Unsaved changes warning for back button
+            backBtn?.addEventListener('click', (e) => {
+                if (hasUnsavedChanges) {
+                    e.preventDefault();
+                    leaveUrl = backBtn.href;
+                    unsavedModal.classList.remove('hidden');
+                }
+            });
+
+            // Modal controls
+            const stayBtn = document.getElementById('stayBtn');
+            const leaveBtn = document.getElementById('leaveBtn');
+
+            stayBtn?.addEventListener('click', () => {
+                unsavedModal.classList.add('hidden');
+            });
+
+            leaveBtn?.addEventListener('click', () => {
+                if (leaveUrl) {
+                    window.location.href = leaveUrl;
+                }
+            });
+
+            // Close modal when clicking outside
+            unsavedModal?.addEventListener('click', (e) => {
+                if (e.target === unsavedModal) {
+                    unsavedModal.classList.add('hidden');
+                }
+            });
+
+            // Input formatting
+            const aadharInput = document.getElementById('aadharInput');
+            const phoneInput = document.getElementById('phoneInput');
+            const ageInput = document.getElementById('ageInput');
+            const nameInput = document.getElementById('nameInput');
+
+            aadharInput?.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 12) value = value.slice(0, 12);
+                e.target.value = value;
+            });
+
+            phoneInput?.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 10) value = value.slice(0, 10);
+                e.target.value = value;
+            });
+
+            ageInput?.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value > 100) value = 100;
+                e.target.value = value;
+            });
+
+            // Capitalize name on blur
+            nameInput?.addEventListener('blur', (e) => {
+                let value = e.target.value;
+                if (value) {
+                    value = value.split(' ').map(word => 
+                        word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                    ).join(' ');
+                    e.target.value = value;
+                }
+            });
+
+            // Real-time validation on inputs
+            nameInput?.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    document.getElementById('nameError').textContent = '';
+                    this.classList.remove('error');
+                }
+            });
+
+            ageInput?.addEventListener('input', function() {
+                const ageNum = parseInt(this.value);
+                if (this.value && !isNaN(ageNum) && ageNum >= 18 && ageNum <= 100) {
+                    document.getElementById('ageError').textContent = '';
+                    this.classList.remove('error');
+                }
+            });
+
+            aadharInput?.addEventListener('input', function() {
+                if (/^\d{12}$/.test(this.value)) {
+                    document.getElementById('aadharError').textContent = '';
+                    this.classList.remove('error');
+                }
+            });
+
+            phoneInput?.addEventListener('input', function() {
+                if (/^\d{10}$/.test(this.value)) {
+                    document.getElementById('phoneError').textContent = '';
+                    this.classList.remove('error');
+                }
+            });
+
+            addressInput?.addEventListener('input', function() {
+                if (this.value.trim().length >= 5) {
+                    document.getElementById('addressError').textContent = '';
+                    this.classList.remove('error');
+                }
+            });
+
+            // Warn before page refresh if there are unsaved changes
+            window.addEventListener('beforeunload', (e) => {
+                if (hasUnsavedChanges) {
+                    e.preventDefault();
+                    e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+                    return e.returnValue;
+                }
+            });
+
+            // Animation on page load
+            document.addEventListener('DOMContentLoaded', () => {
+                const container = document.querySelector('.edit-container');
+                if (container) {
+                    container.style.opacity = '0';
+                    container.style.transform = 'translateY(20px)';
+                    container.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        container.style.opacity = '1';
+                        container.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+                
+                console.log('Edit Client page loaded successfully!');
+            });
+        })();
+    </script>
+</body>
+
+</html>

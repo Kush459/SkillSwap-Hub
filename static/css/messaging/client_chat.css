@@ -1,0 +1,278 @@
+/* === client_chat.css - Premium SkillSwap Hub Theme for Direct Messages === */
+/* Matches the client dashboard design language exactly */
+
+* {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f8fafc;
+}
+
+/* ===== SIDEBAR - Premium Glassmorphism (matching dashboard) ===== */
+.sidebar {
+  background: linear-gradient(145deg, #0f172a 0%, #111827 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-text {
+  background: linear-gradient(135deg, #E0E7FF, #A5B4FC);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+
+.brand-icon {
+  color: #818cf8;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.nav-link i, .nav-link svg {
+  width: 1.25rem;
+  margin-right: 0.75rem;
+  font-size: 1rem;
+}
+
+.nav-link:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: white;
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: linear-gradient(95deg, #4f46e5, #6366f1);
+  color: white;
+  box-shadow: 0 8px 16px -8px rgba(79, 70, 229, 0.4);
+}
+
+/* ===== Search Input Styling ===== */
+.search-input-modern {
+  transition: all 0.2s ease;
+}
+
+.search-input-modern:focus {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* ===== Chat Cards - Modern Glass Design ===== */
+.chat-card-modern {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 1px solid #f1f5f9;
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-card-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, #818cf8, #4f46e5);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.chat-card-modern:hover::before {
+  transform: scaleX(1);
+}
+
+.chat-card-modern:hover {
+  transform: translateY(-2px);
+  border-color: #e2e8f0;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.12);
+  background: #fefefe;
+}
+
+/* Unread Badge Animation */
+.unread-badge {
+  animation: pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge {
+  0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+  70% { box-shadow: 0 0 0 4px rgba(79, 70, 229, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+
+/* ===== Empty State ===== */
+.empty-state-modern {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.empty-icon-wrapper {
+  background: #f1f5f9;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  color: #94a3b8;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* ===== Toast Notifications ===== */
+.custom-toast {
+  background: #1e293b;
+  backdrop-filter: blur(12px);
+  padding: 0.75rem 1.25rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  animation: slideInRight 0.3s ease;
+  border-left: 3px solid #4f46e5;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2ff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a5b4fc;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #818cf8;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+  }
+  
+  #mobile-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  #mobile-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .chat-card-modern {
+    padding: 0.85rem 1rem;
+  }
+  
+  .chat-card-modern .w-14.h-14 {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .chat-card-modern .text-base {
+    font-size: 0.9rem;
+  }
+  
+  .search-input-modern {
+    font-size: 0.85rem;
+  }
+}
+
+/* Desktop sidebar always visible */
+@media (min-width: 769px) {
+  #mobile-sidebar {
+    transform: translateX(0) !important;
+    position: relative;
+  }
+}
+
+/* Sidebar Overlay for mobile */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 35;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Hover effect for chat items */
+.chat-card-modern .fa-chevron-right {
+  transition: transform 0.2s ease;
+}
+
+.chat-card-modern:hover .fa-chevron-right {
+  transform: translateX(4px);
+}
+
+/* Status indicator animation */
+@keyframes pulse-green {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.absolute.w-3\.5.h-3\.5 {
+  animation: pulse-green 1.5s ease-in-out infinite;
+}

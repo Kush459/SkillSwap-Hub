@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SkillSwap Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/admin_dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.1.0/dist/chartjs-chart-matrix.min.js"></script>
+</head>
+<body class="admin-body">
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="brand-text">
+            <i class="fas fa-crown"></i>
+            <span>SkillAdmin</span>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <i class="fas fa-crown"></i>
+                <span class="brand-text">SkillAdmin</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link active">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin_clients') }}" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="{{ url_for('client_status') }}" class="nav-link">
+                <i class="fas fa-user-check"></i>
+                <span>Client Status</span>
+            </a>
+            <a href="{{ url_for('recent_client_activities') }}" class="nav-link">
+                <i class="fas fa-history"></i>
+                <span>Client Logs</span>
+            </a>
+            <a href="{{ url_for('admin_support') }}" class="nav-link">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>
+            {% if session.admin_role == 'administrator' %}
+            <a href="{{ url_for('add_new_admin') }}" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Admin</span>
+            </a>
+            <a href="{{ url_for('admin_logs') }}" class="nav-link">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Admin Logs</span>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('admin_logout') }}" class="nav-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h1 class="page-title">Admin Dashboard</h1>
+                <p class="page-subtitle">Welcome back, {{ session['admin_username'] }}</p>
+            </div>
+            <div class="admin-avatar">
+                <i class="fas fa-user-shield"></i>
+                <span>{{ session['admin_username'][0]|upper }}</span>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">Total Registered Clients</p>
+                    <p class="stat-value">{{ total_clients }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">Total Admins</p>
+                    <p class="stat-value">{{ total_admins }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">Active Connections</p>
+                    <p class="stat-value">{{ active_connections|default(0) }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="stat-info">
+                    <p class="stat-label">Total Chats</p>
+                    <p class="stat-value">{{ total_chats|default(0) }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gender Stats -->
+        <div class="stats-row">
+            <div class="stat-card small">
+                <i class="fas fa-mars"></i>
+                <span>Male Clients: {{ male_count }}</span>
+            </div>
+            <div class="stat-card small">
+                <i class="fas fa-venus"></i>
+                <span>Female Clients: {{ female_count }}</span>
+            </div>
+            <div class="stat-card small">
+                <i class="fas fa-genderless"></i>
+                <span>Others: {{ other_count }}</span>
+            </div>
+        </div>
+
+        <!-- Top Skills -->
+        <div class="section-card">
+            <h3 class="section-title">
+                <i class="fas fa-star"></i>
+                Top Skills
+            </h3>
+            <div class="skills-container">
+                {% for skill, count in top_skills %}
+                <div class="skill-tag">
+                    <span>{{ skill }}</span>
+                    <span class="skill-count">{{ count }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Top Learn Skills -->
+        <div class="section-card">
+            <h3 class="section-title">
+                <i class="fas fa-book"></i>
+                Top Learning Goals
+            </h3>
+            <div class="skills-container">
+                {% for skill, count in top_learn_skills %}
+                <div class="skill-tag learn">
+                    <span>{{ skill }}</span>
+                    <span class="skill-count">{{ count }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Top Addresses -->
+        <div class="section-card">
+            <h3 class="section-title">
+                <i class="fas fa-map-marker-alt"></i>
+                Top Locations
+            </h3>
+            <div class="address-list">
+                {% for address, count in top_addresses %}
+                <div class="address-item">
+                    <i class="fas fa-location-dot"></i>
+                    <span>{{ address }}</span>
+                    <span class="address-count">{{ count }} clients</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- User Activity Chart -->
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Monthly User Activity
+                </h3>
+                <canvas id="userActivityChart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Skill Trend Chart -->
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-chart-line"></i>
+                    Skill Trends Over Time
+                </h3>
+                <canvas id="skillTrendChart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Login Heatmap -->
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-fire"></i>
+                    Login Activity Heatmap
+                </h3>
+                <canvas id="loginHeatmapChart" class="chart-canvas"></canvas>
+            </div>
+
+            <!-- Top Clients Pie Chart -->
+            <div class="chart-card">
+                <h3 class="chart-title">
+                    <i class="fas fa-chart-pie"></i>
+                    Top 5 Active Clients
+                </h3>
+                <div class="pie-container">
+                    <canvas id="topClientsPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Pass data to JavaScript
+        window.chartLabels = {{ month_labels | tojson | safe }};
+        window.chartRegistered = {{ chart_registered | tojson | safe }};
+        window.chartActive = {{ chart_active | tojson | safe }};
+        window.chartInactive = {{ chart_inactive | tojson | safe }};
+        window.monthLabels = {{ month_labels | tojson | safe }};
+        window.skillTrends = {{ skill_trends | tojson | safe }};
+        window.heatmapData = {{ heatmap_data | tojson | safe }};
+        window.pieLabels = {{ pie_labels | tojson | safe }};
+        window.pieValues = {{ pie_values | tojson | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='js/admin/admin_dashboard.js') }}"></script>
+</body>
+</html>

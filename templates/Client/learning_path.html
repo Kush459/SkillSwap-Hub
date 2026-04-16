@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Learning Path - SkillSwap Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      overflow-x: hidden;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      background: linear-gradient(145deg, #0f172a 0%, #111827 100%);
+      backdrop-filter: blur(10px);
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 280px;
+      z-index: 100;
+      transition: all 0.3s ease;
+      overflow-y: auto;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: #4f46e5;
+      border-radius: 3px;
+    }
+
+    .brand-text {
+      background: linear-gradient(135deg, #E0E7FF 0%, #A5B4FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-icon {
+      color: #818cf8;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      color: #cbd5e1;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-link i {
+      width: 20px;
+      margin-right: 12px;
+      font-size: 1.1rem;
+    }
+
+    .nav-link:hover {
+      background: rgba(79, 70, 229, 0.1);
+      color: white;
+      transform: translateX(4px);
+    }
+
+    .nav-link.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 280px;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 1rem;
+      border: 1px solid rgba(203, 213, 225, 0.3);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+      transform: scale(1.05) translateY(-2px);
+    }
+
+    /* Input Styles */
+    .input-field {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+      background: white;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .slide-in-right {
+      animation: slideInRight 0.5s ease-out;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 80px 16px 24px 16px;
+      }
+
+      .mobile-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 99;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      border-left: 4px solid #4f46e5;
+      padding: 16px 20px;
+      border-radius: 12px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      animation: slideInRight 0.3s ease-out;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Learning Path Specific */
+    .milestone-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(203, 213, 225, 0.3);
+      transition: all 0.3s ease;
+      border-left: 4px solid #4f46e5;
+    }
+
+    .milestone-card:hover {
+      transform: translateX(8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .resource-badge {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      color: #4f46e5;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .resource-badge:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .project-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-left: 4px solid #10b981;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+    }
+
+    .pitfall-card {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border-left: 4px solid #eab308;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .pitfall-card:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.15);
+    }
+
+    .loading-spinner {
+      text-align: center;
+      padding: 60px;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid #e2e8f0;
+      border-top: 4px solid #4f46e5;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .result-container {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .user-dropdown {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      margin-top: 8px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      min-width: 200px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 50;
+    }
+
+    .user-dropdown.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .user-dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: #1e293b;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .user-dropdown a:hover {
+      background: #f1f5f9;
+    }
+
+    .user-dropdown hr {
+      margin: 8px 0;
+      border-color: #e2e8f0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 98;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Mobile Header -->
+  <div class="mobile-header" style="display: none;">
+    <div class="brand-text" style="font-size: 1.5rem; font-weight: bold;">
+      <i class="fas fa-exchange-alt" style="color: #818cf8;"></i>
+      <span>SkillSwap</span>
+    </div>
+    <button id="mobileMenuBtn" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div style="padding: 32px 24px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 40px;">
+        <i class="fas fa-exchange-alt" style="font-size: 2rem; color: #818cf8;"></i>
+        <span class="brand-text" style="font-size: 1.75rem; font-weight: bold;">SkillSwap</span>
+      </div>
+
+      <nav style="display: flex; flex-direction: column; gap: 8px;">
+        <a href="{{ url_for('client_profile') }}" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="{{ url_for('client_info') }}" class="nav-link">
+          <i class="fas fa-user"></i>
+          <span>Personal Info</span>
+        </a>
+        <a href="{{ url_for('client_connections') }}" class="nav-link">
+          <i class="fas fa-users"></i>
+          <span>Connections</span>
+        </a>
+        <a href="{{ url_for('client_matches') }}" class="nav-link">
+          <i class="fas fa-link"></i>
+          <span>Skill Matches</span>
+        </a>
+        <a href="{{ url_for('client_requests') }}" class="nav-link">
+          <i class="fas fa-user-plus"></i>
+          <span>Requests</span>
+        </a>
+        <a href="{{ url_for('client_chat') }}" class="nav-link">
+          <i class="fas fa-comment"></i>
+          <span>Chats</span>
+        </a>
+        <a href="{{ url_for('create_group') }}" class="nav-link">
+          <i class="fas fa-plus-square"></i>
+          <span>Create Group</span>
+        </a>
+        <a href="{{ url_for('global_chat') }}" class="nav-link">
+          <i class="fas fa-globe"></i>
+          <span>Community Chat</span>
+        </a>
+        <a href="{{ url_for('learning_path_generator') }}" class="nav-link active">
+          <i class="fas fa-magic"></i>
+          <span>AI Learning Path</span>
+          <span
+            style="margin-left: auto; font-size: 0.7rem; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 20px;">NEW</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Header -->
+    <div
+      style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <h1 style="font-size: 2rem; font-weight: bold; color: #1e293b; margin-bottom: 8px;">
+          <i class="fas fa-magic" style="color: #818cf8; margin-right: 12px;"></i>
+          AI Learning Path
+        </h1>
+        <p style="color: #64748b;">Generate personalized learning roadmaps with AI</p>
+      </div>
+
+      <div style="position: relative;">
+        <button id="userMenuBtn"
+          style="display: flex; align-items: center; gap: 12px; background: white; padding: 8px 16px; border-radius: 12px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.3s ease;">
+          {% if client.profile_photo %}
+          <img src="{{ url_for('static', filename='uploads/profile_photos/' ~ client.profile_photo) }}" alt="Profile"
+            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+          {% else %}
+          <div
+            style="width: 40px; height: 40px; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+            <i class="fas fa-user"></i>
+          </div>
+          {% endif %}
+          <div style="text-align: left;">
+            <div style="font-weight: 600; color: #1e293b;">{{ client.name }}</div>
+            <div style="font-size: 0.75rem; color: #64748b;">@{{ client.username }}</div>
+          </div>
+          <i class="fas fa-chevron-down" style="color: #64748b;"></i>
+        </button>
+
+        <div id="userDropdown" class="user-dropdown">
+          <a href="{{ url_for('client_blocked_users') }}">
+            <i class="fas fa-shield-alt"></i>
+            <span>Blocked Users</span>
+          </a>
+          <a href="{{ url_for('client_support') }}">
+            <i class="fas fa-life-ring"></i>
+            <span>Support</span>
+          </a>
+          <a href="javascript:void(0)" id="change-password-trigger">
+            <i class="fas fa-key"></i>
+            <span>Change Password</span>
+          </a>
+          <hr>
+          <a href="{{ url_for('client_logout') }}" style="color: #ef4444;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 32px;">
+      <div class="card" style="padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div
+            style="width: 48px; height: 48px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-clock" style="color: #4f46e5; font-size: 1.5rem;"></i>
+          </div>
+          <div>
+            <div style="color: #64748b; font-size: 0.875rem;">Avg. Completion Time</div>
+            <div style="font-size: 1.5rem; font-weight: bold; color: #4f46e5;">3-6 months</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div
+            style="width: 48px; height: 48px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-book-open" style="color: #4f46e5; font-size: 1.5rem;"></i>
+          </div>
+          <div>
+            <div style="color: #64748b; font-size: 0.875rem;">Milestones</div>
+            <div style="font-size: 1.5rem; font-weight: bold; color: #4f46e5;">5-7 steps</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div
+            style="width: 48px; height: 48px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-bullseye" style="color: #4f46e5; font-size: 1.5rem;"></i>
+          </div>
+          <div>
+            <div style="color: #64748b; font-size: 0.875rem;">Practice Projects</div>
+            <div style="font-size: 1.5rem; font-weight: bold; color: #4f46e5;">3 projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <div class="card" style="padding: 32px; margin-bottom: 32px;">
+      <h2
+        style="font-size: 1.5rem; font-weight: bold; color: #1e293b; margin-bottom: 24px; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-sliders-h" style="color: #4f46e5;"></i>
+        Configure Your Learning Path
+      </h2>
+
+      <form id="learningPathForm">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e293b;">Your Current
+              Skills</label>
+            <input type="text" class="input-field" id="currentSkills"
+              placeholder="e.g., Python basics, HTML, JavaScript" value="{{ client.teach_skills }}">
+            <p style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">Separate multiple skills with commas</p>
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e293b;">What do you want to
+              learn?</label>
+            <input type="text" class="input-field" id="targetSkill"
+              placeholder="e.g., Machine Learning, React, Data Science" required>
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e293b;">Experience
+              Level</label>
+            <select class="input-field" id="experienceLevel">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate" selected>Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <div>
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #1e293b;">Time Available</label>
+            <select class="input-field" id="timeCommitment">
+              <option value="2-3 hours/week">Casual (2-3 hours/week)</option>
+              <option value="5-7 hours/week" selected>Regular (5-7 hours/week)</option>
+              <option value="10-15 hours/week">Intensive (10-15 hours/week)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 32px; text-align: right;">
+          <button type="submit" class="btn-primary" id="generateBtn">
+            <i class="fas fa-magic"></i>
+            Generate Learning Path
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" style="display: none;">
+      <div class="card" style="padding: 60px; text-align: center;">
+        <div class="spinner"></div>
+        <p style="margin-top: 24px; color: #1e293b; font-weight: 500;">Gemini AI is creating your custom learning
+          path...</p>
+        <p style="color: #64748b; font-size: 0.875rem;">This may take a few seconds</p>
+      </div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="resultContainer" style="display: none;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <h2 style="font-size: 1.5rem; font-weight: bold; color: #1e293b;">
+          <i class="fas fa-check-circle" style="color: #10b981;"></i>
+          Your Personalized Learning Path
+        </h2>
+        <button class="btn-secondary" onclick="window.print()">
+          <i class="fas fa-print"></i>
+          Save as PDF
+        </button>
+      </div>
+
+      <!-- Overview Card -->
+      <div class="card"
+        style="padding: 24px; margin-bottom: 32px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);">
+        <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+          <div
+            style="width: 56px; height: 56px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-info" style="color: #4f46e5; font-size: 1.5rem;"></i>
+          </div>
+          <div style="flex: 1;">
+            <h3 style="font-size: 1.25rem; font-weight: bold; color: #1e293b; margin-bottom: 8px;">📋 Overview</h3>
+            <p style="color: #475569; line-height: 1.6;" id="overview"></p>
+            <div style="display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+              <span
+                style="display: flex; align-items: center; gap: 6px; background: #eef2ff; padding: 4px 12px; border-radius: 20px; font-size: 0.875rem; color: #4f46e5;">
+                <i class="fas fa-clock"></i>
+                <span id="estimatedTime"></span>
+              </span>
+              <span style="color: #64748b; font-size: 0.875rem;" id="generatedAt"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestones -->
+      <h3
+        style="font-size: 1.25rem; font-weight: bold; color: #1e293b; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+        <i class="fas fa-flag-checkered" style="color: #4f46e5;"></i>
+        Learning Milestones
+      </h3>
+      <div id="milestones" style="margin-bottom: 32px;"></div>
+
+      <!-- Projects and Pitfalls -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px;">
+        <div>
+          <h3
+            style="font-size: 1.25rem; font-weight: bold; color: #1e293b; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-code" style="color: #10b981;"></i>
+            Practice Projects
+          </h3>
+          <div id="projects"></div>
+        </div>
+
+        <div>
+          <h3
+            style="font-size: 1.25rem; font-weight: bold; color: #1e293b; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-exclamation-triangle" style="color: #eab308;"></i>
+            Common Pitfalls
+          </h3>
+          <div id="pitfalls"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Change Modal -->
+  <div id="password-modal"
+    style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 1rem; padding: 32px; width: 90%; max-width: 400px;">
+      <h3 style="font-size: 1.25rem; font-weight: bold; margin-bottom: 16px;">Change Password</h3>
+      <input type="password" id="current-password" placeholder="Current Password" class="input-field"
+        style="margin-bottom: 12px;">
+      <input type="password" id="new-password" placeholder="New Password" class="input-field"
+        style="margin-bottom: 12px;">
+      <input type="password" id="confirm-password" placeholder="Confirm New Password" class="input-field"
+        style="margin-bottom: 20px;">
+      <div id="password-error" style="color: #ef4444; margin-bottom: 12px; display: none;"></div>
+      <div style="display: flex; gap: 12px; justify-content: flex-end;">
+        <button id="cancel-password" class="btn-secondary">Cancel</button>
+        <button id="submit-password" class="btn-primary">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu functionality
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        sidebar.classList.add('mobile-open');
+        overlay.classList.add('show');
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('show');
+      });
+    }
+
+    // User dropdown
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userDropdown = document.getElementById('userDropdown');
+
+    if (userMenuBtn) {
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userDropdown.classList.toggle('show');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (userDropdown && userMenuBtn && !userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+        userDropdown.classList.remove('show');
+      }
+    });
+
+    // Show mobile header on mobile
+    function checkMobile() {
+      const mobileHeader = document.querySelector('.mobile-header');
+      if (window.innerWidth <= 768) {
+        if (mobileHeader) mobileHeader.style.display = 'flex';
+        if (sidebar) sidebar.style.position = 'fixed';
+      } else {
+        if (mobileHeader) mobileHeader.style.display = 'none';
+        if (sidebar) {
+          sidebar.style.position = 'fixed';
+          sidebar.classList.remove('mobile-open');
+        }
+        if (overlay) overlay.classList.remove('show');
+      }
+    }
+
+    window.addEventListener('load', checkMobile);
+    window.addEventListener('resize', checkMobile);
+
+    // Toast notification function
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}" style="color: ${type === 'success' ? '#10b981' : '#ef4444'}; font-size: 1.25rem;"></i>
+                <span>${message}</span>
+            `;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'slideInRight 0.3s ease-out reverse';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Function to format URL properly
+    function formatUrl(url) {
+      if (!url) return '#';
+      url = url.trim();
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        return url;
+      }
+      // Check if it looks like a domain (contains dot)
+      if (url.includes('.') && !url.includes(' ')) {
+        return 'https://' + url;
+      }
+      // If it's just text, treat as search query
+      return 'https://www.google.com/search?q=' + encodeURIComponent(url);
+    }
+
+    // Form submission - ACTUAL Flask endpoint
+    const form = document.getElementById('learningPathForm');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const currentSkills = document.getElementById('currentSkills').value;
+        const targetSkill = document.getElementById('targetSkill').value;
+
+        if (!currentSkills || !targetSkill) {
+          showToast('Please fill in both current skills and target skill', 'error');
+          return;
+        }
+
+        const formData = {
+          current_skills: currentSkills,
+          target_skill: targetSkill,
+          experience_level: document.getElementById('experienceLevel').value,
+          time_commitment: document.getElementById('timeCommitment').value
+        };
+
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const resultContainer = document.getElementById('resultContainer');
+        const generateBtn = document.getElementById('generateBtn');
+
+        loadingSpinner.style.display = 'block';
+        resultContainer.style.display = 'none';
+        generateBtn.disabled = true;
+
+        try {
+          // ACTUAL Flask endpoint - replace with your real endpoint
+          const response = await fetch('/generate_learning_path', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            displayLearningPath(result.data);
+            resultContainer.style.display = 'block';
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Learning path generated successfully!');
+          } else {
+            showToast('Error: ' + (result.error || 'Failed to generate path'), 'error');
+            // If there's fallback data, display it
+            if (result.fallback) {
+              displayLearningPath(result.fallback);
+              resultContainer.style.display = 'block';
+            }
+          }
+        } catch (error) {
+          console.error('Error:', error);
+          showToast('Error connecting to server. Please try again.', 'error');
+        } finally {
+          loadingSpinner.style.display = 'none';
+          generateBtn.disabled = false;
+        }
+      });
+    }
+
+    function displayLearningPath(data) {
+      // Display overview
+      document.getElementById('overview').textContent = data.overview || 'Personalized learning path';
+      document.getElementById('estimatedTime').textContent = data.estimated_time || 'Varies by dedication';
+
+      if (data.generated_at) {
+        const date = new Date(data.generated_at);
+        document.getElementById('generatedAt').textContent = `Generated on ${date.toLocaleDateString()}`;
+      }
+
+      // Display milestones with working links
+      const milestonesDiv = document.getElementById('milestones');
+      milestonesDiv.innerHTML = '';
+
+      if (data.milestones && data.milestones.length > 0) {
+        data.milestones.forEach((milestone, index) => {
+          const milestoneEl = document.createElement('div');
+          milestoneEl.className = 'milestone-card';
+
+          let resourcesHtml = '';
+          if (milestone.resources && milestone.resources.length > 0) {
+            resourcesHtml = '<div style="margin-top: 12px;">';
+            milestone.resources.forEach(resource => {
+              const url = formatUrl(resource);
+              resourcesHtml += `
+                                <a href="${url}" target="_blank" class="resource-badge" onclick="event.stopPropagation();">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    ${resource.length > 30 ? resource.substring(0, 30) + '...' : resource}
+                                </a>
+                            `;
+            });
+            resourcesHtml += '</div>';
+          }
+
+          milestoneEl.innerHTML = `
+                        <div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
+                            <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">
+                                ${index + 1}
+                            </div>
+                            <div style="flex: 1;">
+                                <h4 style="font-weight: bold; color: #1e293b; margin-bottom: 8px;">${escapeHtml(milestone.title) || `Milestone ${index + 1}`}</h4>
+                                <p style="color: #475569; margin-bottom: 12px;">${escapeHtml(milestone.description) || 'No description available'}</p>
+                                ${milestone.estimated_hours ? `<span style="display: inline-block; background: #f1f5f9; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; color: #4f46e5; margin-bottom: 12px;"><i class="fas fa-hourglass-half"></i> ${milestone.estimated_hours} hours</span>` : ''}
+                                ${resourcesHtml}
+                            </div>
+                        </div>
+                    `;
+          milestonesDiv.appendChild(milestoneEl);
+        });
+      } else {
+        milestonesDiv.innerHTML = '<p style="color: #64748b; font-style: italic;">No milestones available</p>';
+      }
+
+      // Display projects
+      const projectsDiv = document.getElementById('projects');
+      projectsDiv.innerHTML = '';
+      if (data.projects && data.projects.length > 0) {
+        data.projects.forEach(project => {
+          const projectEl = document.createElement('div');
+          projectEl.className = 'project-card';
+          projectEl.innerHTML = `<i class="fas fa-lightbulb" style="color: #10b981; margin-right: 8px;"></i> ${escapeHtml(project)}`;
+          projectsDiv.appendChild(projectEl);
+        });
+      } else {
+        projectsDiv.innerHTML = '<p style="color: #64748b; font-style: italic;">No projects available</p>';
+      }
+
+      // Display pitfalls
+      const pitfallsDiv = document.getElementById('pitfalls');
+      pitfallsDiv.innerHTML = '';
+      if (data.pitfalls && data.pitfalls.length > 0) {
+        data.pitfalls.forEach(pitfall => {
+          const pitfallEl = document.createElement('div');
+          pitfallEl.className = 'pitfall-card';
+          pitfallEl.innerHTML = `<i class="fas fa-exclamation-triangle" style="color: #eab308; margin-right: 8px;"></i> ${escapeHtml(pitfall)}`;
+          pitfallsDiv.appendChild(pitfallEl);
+        });
+      } else {
+        pitfallsDiv.innerHTML = '<p style="color: #64748b; font-style: italic;">No pitfalls available</p>';
+      }
+    }
+
+    // Helper function to escape HTML and prevent XSS
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Password change modal functionality
+    const changePasswordTrigger = document.getElementById('change-password-trigger');
+    const passwordModal = document.getElementById('password-modal');
+    const cancelPassword = document.getElementById('cancel-password');
+
+    if (changePasswordTrigger) {
+      changePasswordTrigger.addEventListener('click', () => {
+        if (passwordModal) passwordModal.style.display = 'flex';
+      });
+    }
+
+    if (cancelPassword) {
+      cancelPassword.addEventListener('click', () => {
+        if (passwordModal) passwordModal.style.display = 'none';
+      });
+    }
+
+    // Close modal when clicking outside
+    if (passwordModal) {
+      passwordModal.addEventListener('click', (e) => {
+        if (e.target === passwordModal) {
+          passwordModal.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

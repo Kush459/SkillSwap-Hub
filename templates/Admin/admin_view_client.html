@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View Client - SkillSwap Hub Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/view_client.css') }}" />
+</head>
+
+<body class="view-client-body">
+    <!-- Main Container -->
+    <div class="profile-container">
+        <!-- Header Section -->
+        <div class="profile-header">
+            <div class="avatar-section">
+                <div class="client-avatar">
+                    {{ client.name[0]|upper }}
+                </div>
+                <div class="header-info">
+                    <h1 class="client-title">Client Profile</h1>
+                    <p class="client-subtitle">Complete client information</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <i class="fas fa-circle"></i>
+                <span>Active</span>
+            </div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+            <!-- Personal Information Section -->
+            <div class="info-section">
+                <h3 class="section-title">
+                    <i class="fas fa-user-circle"></i>
+                    Personal Information
+                </h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-label">
+                            <i class="fas fa-user"></i>
+                            <span>Full Name</span>
+                        </div>
+                        <div class="info-value">{{ client.name }}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Age</span>
+                        </div>
+                        <div class="info-value">{{ client.age }}</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">
+                            <i class="fas {% if client.gender == 'Male' %}fa-mars{% elif client.gender == 'Female' %}fa-venus{% else %}fa-genderless{% endif %}"></i>
+                            <span>Gender</span>
+                        </div>
+                        <div class="info-value">
+                            <span class="gender-badge {{ client.gender|lower }}">
+                                {{ client.gender }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="info-card copy-card" data-copy="{{ client.id }}">
+                        <div class="info-label">
+                            <i class="fas fa-id-card"></i>
+                            <span>Aadhar Number</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        <div class="info-value">{{ client.id }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information Section -->
+            <div class="info-section">
+                <h3 class="section-title">
+                    <i class="fas fa-address-card"></i>
+                    Contact Information
+                </h3>
+                <div class="info-grid">
+                    <div class="info-card copy-card" data-copy="{{ client.ph_no }}">
+                        <div class="info-label">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Phone Number</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        <div class="info-value">{{ client.ph_no }}</div>
+                    </div>
+                    <div class="info-card copy-card" data-copy="{{ client.username }}">
+                        <div class="info-label">
+                            <i class="fas fa-at"></i>
+                            <span>Username</span>
+                            <i class="fas fa-copy copy-icon"></i>
+                        </div>
+                        <div class="info-value">{{ client.username }}</div>
+                    </div>
+                    <div class="info-card full-width">
+                        <div class="info-label">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Address</span>
+                        </div>
+                        <div class="info-value">{{ client.address }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Information Section -->
+            <div class="info-section">
+                <h3 class="section-title">
+                    <i class="fas fa-code"></i>
+                    Skills Information
+                </h3>
+                <div class="skills-grid">
+                    <div class="skills-card">
+                        <div class="skills-header teach">
+                            <i class="fas fa-chalkboard-user"></i>
+                            <span>Skills to Teach</span>
+                        </div>
+                        <div class="skills-list">
+                            {% for skill in client.teach_skills.split(',') %}
+                            <span class="skill-tag teach">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="skills-card">
+                        <div class="skills-header learn">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Skills to Learn</span>
+                        </div>
+                        <div class="skills-list">
+                            {% for skill in client.learn_skills.split(',') %}
+                            <span class="skill-tag learn">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="{{ url_for('admin_edit_client', username=client.username) }}" class="btn-edit">
+                <i class="fas fa-pencil-alt"></i>
+                Edit Client
+            </a>
+            <a href="{{ url_for('admin_clients') }}" class="btn-back">
+                <i class="fas fa-arrow-left"></i>
+                Back to Clients
+            </a>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="{{ url_for('static', filename='js/admin/view_client.js') }}"></script>
+</body>
+
+</html>

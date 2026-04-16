@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Skill Circles — SkillSwap Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/messaging/group.css') }}" />
+</head>
+<body class="groups-body antialiased">
+  <div class="flex min-h-screen">
+    <!-- Mobile Header -->
+    <header class="mobile-groups-header md:hidden">
+      <button id="mobile-menu-toggle" class="menu-icon-btn">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="mobile-logo">
+        <i class="fas fa-users"></i>
+        <span>Skill Circles</span>
+      </div>
+      <div class="mobile-spacer"></div>
+    </header>
+
+    <!-- Sidebar - Premium Glassmorphism -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+      <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+        <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+          <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>SkillSwap Hub</span>
+        </div>
+        <nav class="space-y-2">
+          <a href="{{ url_for('client_profile') }}" class="nav-link"><i class="fas fa-tachometer-alt w-4 h-4 mr-3"></i> Dashboard</a>
+          <a href="{{ url_for('client_info') }}" class="nav-link"><i class="fas fa-user-circle w-4 h-4 mr-3"></i> Personal Info</a>
+          <a href="{{ url_for('client_connections') }}" class="nav-link"><i class="fas fa-users w-4 h-4 mr-3"></i> Connections</a>
+          <a href="{{ url_for('client_matches') }}" class="nav-link"><i class="fas fa-handshake w-4 h-4 mr-3"></i> Skill Matches</a>
+          <a href="{{ url_for('client_requests') }}" class="nav-link"><i class="fas fa-user-plus w-4 h-4 mr-3"></i> Requests</a>
+          <a href="{{ url_for('client_chat') }}" class="nav-link"><i class="fas fa-comment-dots w-4 h-4 mr-3"></i> Chats</a>
+          <a href="{{ url_for('create_group') }}" class="nav-link active"><i class="fas fa-layer-group w-4 h-4 mr-3"></i> Skill Circles</a>
+          <a href="{{ url_for('global_chat') }}" class="nav-link"><i class="fas fa-globe-americas w-4 h-4 mr-3"></i> Community Chat</a>
+          <a href="{{ url_for('learning_path_generator') }}" class="nav-link group relative overflow-hidden">
+            <i class="fas fa-sparkles w-4 h-4 mr-3 text-indigo-300"></i> AI Learning Path
+            <span class="ml-auto text-[11px] bg-indigo-500/20 text-indigo-200 px-2 py-0.5 rounded-full">AI+</span>
+          </a>
+        </nav>
+        <div class="pt-8 mt-6 border-t border-white/10 text-xs text-gray-400">v2.0 · Secure skill exchange</div>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-10 mt-14 md:mt-0 overflow-y-auto">
+      <div class="max-w-7xl mx-auto">
+        <!-- Header Section -->
+        <div class="mb-10">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800">
+                <i class="fas fa-layer-group text-indigo-500 mr-3"></i>Skill Circles
+              </h1>
+              <p class="text-gray-500 mt-2 flex items-center gap-2">
+                <i class="fas fa-users text-indigo-400 text-xs"></i>
+                Create and manage your collaborative learning communities
+              </p>
+            </div>
+            <div class="stats-badge">
+              <i class="fas fa-chart-line"></i>
+              <span>{{ group_chats|length }} Active Circle{{ 's' if group_chats|length != 1 else '' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Create Circle Form - Premium Card -->
+          <div class="lg:col-span-1">
+            <div class="create-circle-card">
+              <div class="card-header">
+                <div class="card-header-icon">
+                  <i class="fas fa-sparkles"></i>
+                </div>
+                <h2 class="card-header-title">Create New Circle</h2>
+                <p class="card-header-subtitle">Launch a skill-sharing community</p>
+              </div>
+
+              <form method="post" id="create-circle-form" class="create-form">
+                <div class="input-group">
+                  <label class="input-label">
+                    <i class="fas fa-tag"></i>
+                    Circle Name
+                  </label>
+                  <input type="text" id="group_name" name="group_name"
+                    placeholder="e.g., Web Dev Masters, AI Explorers, Design Guild"
+                    required
+                    class="input-field-modern"
+                    autocomplete="off" />
+                  <div class="input-hint">
+                    <i class="fas fa-lightbulb"></i>
+                    Choose a name that inspires collaboration
+                  </div>
+                </div>
+
+                <button type="submit" id="create-btn" class="create-btn">
+                  <i class="fas fa-plus-circle"></i>
+                  <span>Create Circle</span>
+                </button>
+              </form>
+
+              <div class="card-footer-tip">
+                <i class="fas fa-shield-alt"></i>
+                <span>You'll be the circle admin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Circles List Section -->
+          <div class="lg:col-span-2">
+            <div class="circles-header">
+              <div class="circles-title-wrapper">
+                <div class="title-icon">
+                  <i class="fas fa-compass"></i>
+                </div>
+                <h2 class="circles-title">Your Circles</h2>
+                {% if group_chats %}
+                <span class="circles-count">{{ group_chats|length }}</span>
+                {% endif %}
+              </div>
+              <div class="search-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="circle-filter"
+                  placeholder="Search circles..."
+                  class="search-input-modern" />
+              </div>
+            </div>
+
+            {% if group_chats %}
+            <div class="circles-grid" id="circles-container">
+              {% for group in group_chats %}
+              <a href="{{ url_for('view_group', group_id=group.id) }}" class="circle-card" data-circle-name="{{ group.name|lower }}">
+                <div class="circle-card-inner">
+                  <div class="circle-avatar">
+                    <div class="circle-avatar-bg">
+                      {{ group.name[0]|upper }}
+                    </div>
+                    <div class="circle-badge">
+                      <i class="fas fa-crown"></i>
+                    </div>
+                  </div>
+                  <div class="circle-info">
+                    <h3 class="circle-name">{{ group.name }}</h3>
+                    <div class="circle-meta">
+                      <span class="circle-admin">
+                        <i class="fas fa-user-shield"></i>
+                        {{ group.admin_username }}
+                      </span>
+                      <span class="circle-members">
+                        <i class="fas fa-users"></i>
+                        Active
+                      </span>
+                    </div>
+                  </div>
+                  <div class="circle-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                  </div>
+                </div>
+              </a>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-circles-state">
+              <div class="empty-icon-circle">
+                <i class="fas fa-users-slash"></i>
+              </div>
+              <h3 class="empty-title">No circles yet</h3>
+              <p class="empty-description">Create your first skill circle and start collaborating with peers who share your interests.</p>
+              <div class="empty-tip">
+                <i class="fas fa-lightbulb"></i>
+                <span>Tip: Create a circle around a skill you're passionate about teaching</span>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+  <script src="{{ url_for('static', filename='js/messaging/group.js') }}" defer></script>
+</body>
+</html>

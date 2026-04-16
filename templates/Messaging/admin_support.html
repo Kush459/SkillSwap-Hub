@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Support Panel - SkillSwap Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/messaging/admin_support.css') }}" />
+</head>
+
+<body class="admin-support-body">
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="brand-text">
+            <i class="fas fa-crown"></i>
+            <span>SkillAdmin</span>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <i class="fas fa-crown"></i>
+                <span class="brand-text">SkillAdmin</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin_clients') }}" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="{{ url_for('client_status') }}" class="nav-link">
+                <i class="fas fa-user-check"></i>
+                <span>Client Status</span>
+            </a>
+            <a href="{{ url_for('recent_client_activities') }}" class="nav-link">
+                <i class="fas fa-history"></i>
+                <span>Client Logs</span>
+            </a>
+            <a href="{{ url_for('admin_support') }}" class="nav-link active">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>
+            {% if session.admin_role == 'administrator' %}
+            <a href="{{ url_for('add_new_admin') }}" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Admin</span>
+            </a>
+            <a href="{{ url_for('admin_logs') }}" class="nav-link">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Admin Logs</span>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('admin_logout') }}" class="nav-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="header-left">
+                    <div class="header-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div>
+                        <h1 class="page-title">Client Support Inbox</h1>
+                        <p class="page-subtitle">Manage and respond to client support requests</p>
+                    </div>
+                </div>
+                <div class="stats-badge">
+                    <i class="fas fa-envelope"></i>
+                    <span>{{ inbox|length }} active conversations</span>
+                </div>
+            </div>
+
+            <!-- Support Threads -->
+            <div class="threads-container" id="chat-list">
+                {% for user, msgs in inbox.items() %}
+                <div class="thread-card" data-user="{{ user }}">
+                    <div class="thread-header">
+                        <div class="user-info">
+                            <div class="user-avatar">{{ user[0]|upper }}</div>
+                            <div class="user-details">
+                                <h3 class="username">{{ user }}</h3>
+                                <span class="message-count">{{ msgs|length }} messages</span>
+                            </div>
+                        </div>
+                        <button class="toggle-chat-btn" data-user="{{ user }}">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+
+                    <div class="chat-container" id="chat-{{ loop.index }}">
+                        <div class="messages-list">
+                            {% for msg in msgs %}
+                            <div class="message-item {% if msg.sender == 'Admin' %}admin-message{% else %}client-message{% endif %}">
+                                <div class="message-bubble">
+                                    <div class="message-sender">
+                                        <i class="fas {% if msg.sender == 'Admin' %}fa-user-shield{% else %}fa-user-circle{% endif %}"></i>
+                                        <strong>{{ msg.sender }}</strong>
+                                    </div>
+                                    <p class="message-text">{{ msg.message }}</p>
+                                    <span class="message-time">
+                                        <i class="far fa-clock"></i>
+                                        {{ msg.timestamp }}
+                                    </span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Reply Form -->
+                        <form method="POST" class="reply-form">
+                            <input type="hidden" name="sender" value="{{ user }}">
+                            <div class="reply-input-container">
+                                <textarea name="message" rows="2" placeholder="Type your reply here..." required class="reply-input"></textarea>
+                                <button type="submit" class="send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send Reply
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not inbox %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Support Requests</h3>
+                    <p>All caught up! No pending client support messages.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification hidden">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/messaging/admin_support.js') }}"></script>
+</body>
+
+</html>

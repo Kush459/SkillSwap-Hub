@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SkillSwap Hub — Client Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/client/profile.css') }}" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="main-body" class="main-body antialiased">
+  <div class="flex min-h-screen">
+    <!-- Mobile header -->
+    <header class="md:hidden flex justify-between items-center p-4 bg-white/80 backdrop-blur-md shadow-sm z-50 w-full fixed top-0 left-0 right-0 border-b border-gray-200">
+      <div class="text-xl font-extrabold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">SkillSwap Hub</div>
+      <button id="mobile-menu-toggle" class="focus:outline-none p-1 rounded-lg hover:bg-gray-100">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Sidebar modern glass effect -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+      <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+        <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+          <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>SkillSwap Hub</span>
+        </div>
+        <nav class="space-y-2">
+          <a href="{{ url_for('client_profile') }}" class="nav-link active" data-url="{{ url_for('client_profile') }}"><i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i> Dashboard</a>
+          <a href="{{ url_for('client_info') }}" class="nav-link" data-url="{{ url_for('client_info') }}"><i data-lucide="user-circle-2" class="w-4 h-4 mr-3"></i> Personal Info</a>
+          <a href="{{ url_for('client_connections') }}" class="nav-link" data-url="{{ url_for('client_connections') }}"><i data-lucide="users" class="w-4 h-4 mr-3"></i> Connections</a>
+          <a href="{{ url_for('client_matches') }}" class="nav-link" data-url="{{ url_for('client_matches') }}"><i data-lucide="git-pull-request" class="w-4 h-4 mr-3"></i> Skill Matches</a>
+          <a href="{{ url_for('client_requests') }}" class="nav-link" data-url="{{ url_for('client_requests') }}"><i data-lucide="handshake" class="w-4 h-4 mr-3"></i> Requests</a>
+          <a href="{{ url_for('client_chat') }}" class="nav-link" data-url="{{ url_for('client_chat') }}"><i data-lucide="message-circle" class="w-4 h-4 mr-3"></i> Chats</a>
+          <a href="{{ url_for('create_group') }}" class="nav-link" data-url="{{ url_for('create_group') }}"><i data-lucide="plus-circle" class="w-4 h-4 mr-3"></i> Create Group</a>
+          <a href="{{ url_for('global_chat') }}" class="nav-link" data-url="{{ url_for('global_chat') }}"><i data-lucide="globe-2" class="w-4 h-4 mr-3"></i> Community Chat</a>
+          <a href="{{ url_for('learning_path_generator') }}" class="nav-link group relative overflow-hidden" data-url="{{ url_for('learning_path_generator') }}">
+            <i data-lucide="sparkles" class="w-4 h-4 mr-3 text-indigo-300"></i> AI Learning Path
+            <span class="ml-auto text-[11px] bg-indigo-500/20 text-indigo-200 px-2 py-0.5 rounded-full">AI+</span>
+          </a>
+        </nav>
+        <div class="pt-8 mt-6 border-t border-white/10 text-xs text-gray-400">v2.0 · Secure skill exchange</div>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-8 mt-16 md:mt-0 overflow-y-auto">
+      <div id="client-info" data-username="{{ client.username }}"></div>
+
+      <!-- top bar & welcome -->
+      <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800 typewriter">Welcome back, {{ client.name }} <span class="text-indigo-600">👋</span></h1>
+          <p class="text-gray-500 mt-1 text-sm flex items-center gap-1"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Your skill ecosystem at a glance</p>
+        </div>
+        <!-- Profile dropdown modern -->
+        <div class="relative">
+          <button id="user-dropdown-toggle" class="flex items-center space-x-3 user-info-box focus:outline-none">
+            {% if client.profile_photo %}
+            <img src="{{ url_for('static', filename='uploads/profile_photos/' ~ client.profile_photo) }}" alt="Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-200">
+            {% else %}
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white font-bold shadow-md">{{ client.name[0]|upper }}</div>
+            {% endif %}
+            <div class="text-left hidden sm:block">
+              <p class="text-sm font-semibold text-gray-800">@{{ client.username|capitalize }}</p>
+              <p class="text-xs text-gray-400">Client</p>
+            </div>
+            <i id="dropdown-chevron" data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform duration-200"></i>
+          </button>
+          <div id="user-dropdown" class="absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 z-50 dropdown-content overflow-hidden">
+            <a href="{{ url_for('client_blocked_users') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 transition"><i data-lucide="shield-off" class="w-4 h-4 mr-3 text-gray-500"></i> Blocked Users</a>
+            <a href="{{ url_for('client_support') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 transition"><i data-lucide="headset" class="w-4 h-4 mr-3 text-gray-500"></i> Support Center</a>
+            <button id="change-password-trigger" class="w-full text-left flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 transition"><i data-lucide="key" class="w-4 h-4 mr-3 text-gray-500"></i> Change Password</button>
+            <hr class="my-1">
+            <a href="{{ url_for('client_logout') }}" class="flex items-center px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition"><i data-lucide="log-out" class="w-4 h-4 mr-3 text-red-500"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats row with glassmorphism cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
+        <div class="card border-accent-1 hover-card-target" data-info="Your current connections count">
+          <p class="card-label">Connections</p>
+          <p class="card-value">{{ connections|length }}</p>
+        </div>
+        <div class="card border-accent-2 hover-card-target" data-info="Groups you've joined">
+          <p class="card-label">Groups Joined</p>
+          <p class="card-value">{{ groups|length }}</p>
+        </div>
+        <div class="card border-accent-3 hover-card-target" data-info="Messages waiting for you">
+          <p class="card-label">Unread</p>
+          <p class="card-value unread-counter">{{ unread_counts|length }}</p>
+        </div>
+        <div class="card border-accent-4 hover-card-target" data-info="Skills you can teach">
+          <p class="card-label">Skills to teach</p>
+          <p class="card-value">{{ client.teach_skills.split(',')|length }}</p>
+        </div>
+        <div class="card border-accent-5 relative group overflow-hidden" data-ai-path="true" data-url="{{ url_for('learning_path_generator') }}">
+          <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition"></div>
+          <div class="flex justify-between items-start"><i data-lucide="wand-2" class="w-5 h-5 text-indigo-500"></i><span class="text-[11px] font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">AI</span></div>
+          <p class="card-label mt-2">AI Learning Path</p>
+          <p class="card-value text-indigo-600 text-xl">Generate →</p>
+        </div>
+      </div>
+
+      <!-- Calendar + To-Do advanced row -->
+      <div class="flex flex-col lg:flex-row gap-7 mb-12">
+        <div class="section-box w-full lg:w-1/2 animate-fade-in">
+          <h2 class="section-title"><i data-lucide="check-square" class="inline w-5 h-5 mr-2 text-indigo-500 -mt-1"></i> Smart To-Do</h2>
+          <div class="flex gap-2 mb-5">
+            <input type="text" id="todo-input" placeholder="Write a task ..." class="flex-1 px-4 py-2.5 rounded-xl border border-gray-200 bg-gray-50 focus:ring-2 focus:ring-indigo-300 focus:outline-none transition">
+            <button id="todo-add" class="btn px-5"><i data-lucide="plus" class="w-4 h-4 mr-1 inline"></i> Add</button>
+          </div>
+          <ul id="todo-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></ul>
+        </div>
+
+        <div class="section-box w-full lg:w-1/2 animate-fade-in">
+          <h2 class="section-title"><i data-lucide="calendar" class="inline w-5 h-5 mr-2 text-indigo-500"></i> Activity Calendar</h2>
+          <div id="calendar" class="grid grid-cols-7 gap-2 text-center"></div>
+          <div class="mt-4 text-center text-xs text-gray-400 flex justify-center gap-4">
+            <span><span class="inline-block w-2 h-2 rounded-full bg-indigo-300 mr-1"></span> Reminder set</span>
+            <span><span class="inline-block w-2 h-2 rounded-full bg-gray-300 mr-1"></span> Free</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modals (elegant) -->
+      <div id="reminder-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center hidden z-50 transition-all">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 w-96 transform transition-all">
+          <h3 class="text-xl font-bold text-gray-800 mb-2">📌 Add Reminder</h3>
+          <p class="text-sm text-gray-500 mb-3">Date: <span id="selected-date" class="font-semibold text-indigo-600"></span></p>
+          <input type="text" id="reminder-text" class="w-full border border-gray-200 rounded-xl p-3 mb-5 focus:ring-2 focus:ring-indigo-300 outline-none" placeholder="e.g., Call mentor session">
+          <div class="flex justify-end gap-3">
+            <button id="cancel-reminder" class="btn-danger px-4">Cancel</button>
+            <button id="save-reminder" class="btn px-5">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="password-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-2xl shadow-xl p-6 w-96">
+          <h3 class="text-xl font-bold text-slate-800 mb-4">🔒 Update credentials</h3>
+          <input type="password" id="current-password" placeholder="Current password" class="w-full border rounded-xl p-3 mb-3 bg-gray-50 focus:ring-2 focus:ring-indigo-300">
+          <input type="password" id="new-password" placeholder="New password (min. 6 chars)" class="w-full border rounded-xl p-3 mb-3 bg-gray-50">
+          <input type="password" id="confirm-password" placeholder="Confirm new password" class="w-full border rounded-xl p-3 mb-4 bg-gray-50">
+          <div id="password-error" class="text-red-500 text-sm mb-3 hidden"></div>
+          <div class="flex justify-end gap-3">
+            <button id="cancel-password" class="btn-danger px-4">Cancel</button>
+            <button id="submit-password" class="btn px-5">Update</button>
+          </div>
+        </div>
+      </div>
+      <div id="password-success" class="fixed bottom-6 right-6 hidden px-5 py-3 rounded-xl shadow-lg bg-green-600 text-white text-sm font-medium z-50 animate-fade-in"></div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/client/profile.js') }}" defer></script>
+</body>
+</html>

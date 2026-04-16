@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap Hub — Skill Matches</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/client/match.css') }}" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="main-body">
+    <!-- Mobile Header -->
+    <header class="md:hidden flex justify-between items-center p-4 bg-white/80 backdrop-blur-md shadow-sm z-50 w-full fixed top-0 left-0 right-0 border-b border-gray-200">
+        <div class="text-xl font-extrabold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">SkillSwap Hub</div>
+        <button id="mobile-menu-toggle" class="focus:outline-none p-2 rounded-full hover:bg-gray-100 transition">
+            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Premium Sidebar -->
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+            <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+                <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+                    <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>SkillSwap Hub</span>
+                </div>
+                <nav class="space-y-2">
+                    <a href="{{ url_for('client_profile') }}" class="nav-link" data-url="{{ url_for('client_profile') }}"><i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i> Dashboard</a>
+                    <a href="{{ url_for('client_info') }}" class="nav-link" data-url="{{ url_for('client_info') }}"><i data-lucide="user-circle-2" class="w-4 h-4 mr-3"></i> Personal Info</a>
+                    <a href="{{ url_for('client_connections') }}" class="nav-link" data-url="{{ url_for('client_connections') }}"><i data-lucide="users" class="w-4 h-4 mr-3"></i> Connections</a>
+                    <a href="{{ url_for('client_matches') }}" class="nav-link active" data-url="{{ url_for('client_matches') }}"><i data-lucide="git-pull-request" class="w-4 h-4 mr-3"></i> Skill Matches</a>
+                    <a href="{{ url_for('client_requests') }}" class="nav-link" data-url="{{ url_for('client_requests') }}"><i data-lucide="handshake" class="w-4 h-4 mr-3"></i> Requests</a>
+                    <a href="{{ url_for('client_chat') }}" class="nav-link" data-url="{{ url_for('client_chat') }}"><i data-lucide="message-circle" class="w-4 h-4 mr-3"></i> Chats</a>
+                    <a href="{{ url_for('create_group') }}" class="nav-link" data-url="{{ url_for('create_group') }}"><i data-lucide="plus-circle" class="w-4 h-4 mr-3"></i> Create Group</a>
+                    <a href="{{ url_for('global_chat') }}" class="nav-link" data-url="{{ url_for('global_chat') }}"><i data-lucide="globe-2" class="w-4 h-4 mr-3"></i> Community Chat</a>
+                    <a href="{{ url_for('learning_path_generator') }}" class="nav-link" data-url="{{ url_for('learning_path_generator') }}">
+                        <i data-lucide="sparkles" class="w-4 h-4 mr-3 text-indigo-300"></i> AI Learning Path
+                        <span class="ml-auto text-[10px] bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded-full">AI</span>
+                    </a>
+                </nav>
+                <div class="pt-8 mt-6 border-t border-white/10 text-xs text-gray-400">v2.0 · Smart skill matching</div>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10 mt-16 md:mt-0 overflow-y-auto">
+            <div id="client-info" data-username="{{ client.username }}"></div>
+            
+            <!-- Header Section -->
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center">
+                        <i data-lucide="git-pull-request" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="page-title">Skill Matches</h1>
+                        <p class="dashboard-subtitle">Discover people who share your learning interests</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="skillSearch" placeholder="Search by skill, name, or username..." class="search-input" />
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-chip active" data-filter="all">All Matches</button>
+                    <button class="filter-chip" data-filter="available">Available</button>
+                    <button class="filter-chip" data-filter="pending">Pending</button>
+                    <button class="filter-chip" data-filter="matched">Connected</button>
+                </div>
+            </div>
+
+            <!-- Match Counter -->
+            <div class="match-header">
+                <p id="matchCount" class="match-counter">
+                    <i data-lucide="users" class="w-4 h-4 inline mr-1"></i>
+                    <span id="matchCountValue">{{ matches|length }}</span> matches found
+                </p>
+            </div>
+
+            <!-- Matches Grid -->
+            {% if matches %}
+            <div class="matches-grid" id="matchesGrid">
+                {% for match in matches %}
+                <div class="match-card" data-username="{{ match.username }}" data-teach-skills="{{ match.teach_skills }}" data-status="{% if match.username in confirmed_usernames %}matched{% elif match.username in pending_usernames %}pending{% else %}available{% endif %}">
+                    <div class="match-card-header">
+                        <div class="match-avatar">
+                            {% if match.profile_photo %}
+                            <img src="{{ url_for('static', filename='uploads/profile_photos/' ~ match.profile_photo) }}"
+                                alt="{{ match.name }}" class="avatar-img" />
+                            {% else %}
+                            <div class="avatar-placeholder">
+                                {{ match.name[0]|upper }}
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="match-info">
+                            <h3 class="match-name">{{ match.name }}</h3>
+                            <p class="match-username">@{{ match.username }}</p>
+                        </div>
+                        {% if match.username in confirmed_usernames %}
+                        <div class="match-badge matched">
+                            <i data-lucide="check-circle" class="w-3 h-3"></i>
+                            Connected
+                        </div>
+                        {% elif match.username in pending_usernames %}
+                        <div class="match-badge pending">
+                            <i data-lucide="clock" class="w-3 h-3"></i>
+                            Pending
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="match-details">
+                        <div class="skill-section">
+                            <p class="skill-label">
+                                <i data-lucide="book-open" class="w-3 h-3 inline mr-1"></i>
+                                Can Teach:
+                            </p>
+                            <div class="skill-tags">
+                                {% for skill in match.teach_skills.split(',') %}
+                                <span class="skill-tag teach">{{ skill.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="skill-section">
+                            <p class="skill-label">
+                                <i data-lucide="target" class="w-3 h-3 inline mr-1"></i>
+                                Wants to Learn:
+                            </p>
+                            <div class="skill-tags">
+                                {% for skill in match.learn_skills.split(',') %}
+                                <span class="skill-tag learn">{{ skill.strip() }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match-actions">
+                        {% if match.username in confirmed_usernames %}
+                        <button class="action-btn message-btn" data-username="{{ match.username }}">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Message
+                        </button>
+                        <button class="action-btn profile-btn" data-username="{{ match.username }}">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                            View Profile
+                        </button>
+                        {% elif match.username in pending_usernames %}
+                        <button class="action-btn pending-btn" disabled>
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            Request Sent
+                        </button>
+                        {% else %}
+                        <button class="action-btn connect-btn send-request-btn" data-username="{{ match.username }}">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            Connect
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i data-lucide="users" class="w-16 h-16 text-gray-300"></i>
+                </div>
+                <h3 class="empty-title">No matches found</h3>
+                <p class="empty-text">Try updating your learning interests to find better matches.</p>
+                <a href="{{ url_for('client_edit_profile') }}" class="empty-btn">Update Learning Skills →</a>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="toast hidden">
+        <div class="toast-content">
+            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+            <span id="toast-message">Request sent successfully!</span>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-icon error">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h3 class="modal-title">Error</h3>
+            <p id="error-modal-message" class="modal-message">Something went wrong. Please try again.</p>
+            <div class="modal-actions">
+                <button id="close-error-modal" class="modal-btn primary">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="{{ url_for('static', filename='js/client/match.js') }}" defer></script>
+</body>
+
+</html>

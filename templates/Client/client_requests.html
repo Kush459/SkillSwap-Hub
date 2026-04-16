@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SkillSwap Hub — Connection Requests</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/client/request.css') }}" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="main-body" class="main-body antialiased">
+  <div class="flex min-h-screen">
+    
+    <header class="md:hidden flex justify-between items-center p-4 bg-white/80 backdrop-blur-md shadow-sm z-50 w-full fixed top-0 left-0 right-0 border-b border-gray-200">
+      <div class="text-xl font-extrabold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">SkillSwap Hub</div>
+      <button id="mobile-menu-toggle" class="focus:outline-none p-1 rounded-lg hover:bg-gray-100">
+        <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+      </button>
+    </header>
+
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+      <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+        <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+          <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>SkillSwap Hub</span>
+        </div>
+        <nav class="space-y-2">
+          <a href="{{ url_for('client_profile') }}" class="nav-link"><i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i> Dashboard</a>
+          <a href="{{ url_for('client_info') }}" class="nav-link"><i data-lucide="user-circle-2" class="w-4 h-4 mr-3"></i> Personal Info</a>
+          <a href="{{ url_for('client_connections') }}" class="nav-link"><i data-lucide="users" class="w-4 h-4 mr-3"></i> Connections</a>
+          <a href="{{ url_for('client_matches') }}" class="nav-link"><i data-lucide="git-pull-request" class="w-4 h-4 mr-3"></i> Skill Matches</a>
+          <a href="{{ url_for('client_requests') }}" class="nav-link active"><i data-lucide="handshake" class="w-4 h-4 mr-3"></i> Requests</a>
+          <a href="{{ url_for('client_chat') }}" class="nav-link"><i data-lucide="message-circle" class="w-4 h-4 mr-3"></i> Chats</a>
+          <a href="{{ url_for('create_group') }}" class="nav-link"><i data-lucide="plus-circle" class="w-4 h-4 mr-3"></i> Create Group</a>
+          <a href="{{ url_for('global_chat') }}" class="nav-link"><i data-lucide="globe-2" class="w-4 h-4 mr-3"></i> Community Chat</a>
+        </nav>
+      </aside>
+    </div>
+
+    <main class="flex-1 p-6 md:p-8 mt-16 md:mt-0 overflow-y-auto bg-[#f8fafc]">
+      <div class="mb-10">
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800">Connection Requests</h1>
+        <p class="text-gray-500 mt-1 text-sm flex items-center gap-1"><i data-lucide="bell" class="w-3.5 h-3.5"></i> Manage pending swap invites</p>
+      </div>
+
+      {% if received_requests %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for req in received_requests %}
+          <div class="request-card section-box animate-fade-in relative overflow-hidden group">
+              <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
+              
+              <div class="flex items-center gap-4 mb-5">
+                  {% if req.sender_info and req.sender_info.profile_photo %}
+                  <img src="{{ url_for('static', filename='uploads/profile_photos/' ~ req.sender_info.profile_photo) }}"
+                       alt="Profile" class="w-14 h-14 rounded-2xl object-cover ring-4 ring-indigo-50 shadow-sm" />
+                  {% elif req.sender_info %}
+                  <div class="initial-badge-modern">
+                      {{ (req.sender_info.name | default('?') | string)[0] | upper }}
+                  </div>
+                  {% endif %}
+
+                  <div>
+                      <p class="text-lg font-bold text-slate-800 leading-tight">{{ req.sender_info.username }}</p>
+                      <p class="text-xs text-indigo-500 font-semibold uppercase tracking-wider">{{ req.sender_info.name }}</p>
+                  </div>
+              </div>
+
+              <div class="flex justify-between items-center py-3 border-t border-gray-50 mb-4">
+                  <span class="text-xs font-medium text-gray-400">Status</span>
+                  <span class="status-pill {{ req.status }}">{{ req.status|capitalize }}</span>
+              </div>
+
+              {% if req.status == 'pending' %}
+              <div class="flex gap-3 mt-2">
+                  <form action="{{ url_for('handle_request', request_id=req.id, action='accept') }}" method="post" class="flex-1">
+                      <button type="submit" class="btn w-full flex items-center justify-center gap-2">
+                          <i data-lucide="check" class="w-4 h-4"></i> Accept
+                      </button>
+                  </form>
+                  <form action="{{ url_for('handle_request', request_id=req.id, action='reject') }}" method="post" class="flex-1">
+                      <button type="submit" class="btn-danger-modern w-full flex items-center justify-center gap-2">
+                          <i data-lucide="x" class="w-4 h-4"></i> Reject
+                      </button>
+                  </form>
+              </div>
+              {% endif %}
+          </div>
+          {% endfor %}
+      </div>
+      {% else %}
+      <div class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-gray-300">
+          <div class="bg-gray-50 p-6 rounded-full mb-4">
+            <i data-lucide="inbox" class="w-12 h-12 text-gray-300"></i>
+          </div>
+          <p class="text-gray-500 font-medium">No connection requests found.</p>
+      </div>
+      {% endif %}
+    </main>
+  </div>
+
+  <div id="confirmation-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 hidden transition-all">
+    <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-sm transform transition-all border border-gray-100">
+      <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="help-circle" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-xl font-bold text-slate-800 text-center mb-2">Confirm Action</h3>
+      <p id="confirmation-message" class="text-center text-gray-500 text-sm mb-8">Are you sure you want to proceed?</p>
+      <div class="flex gap-3">
+        <button id="cancel-action" class="btn-secondary flex-1">Cancel</button>
+        <button id="confirm-action" class="btn flex-1">Yes, Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/client/request.js') }}"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

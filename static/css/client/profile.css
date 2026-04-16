@@ -1,0 +1,292 @@
+/* === client_profile.css - Premium Modern Design for SkillSwap Hub Dashboard === */
+
+/* ----- GLOBAL RESET & BASE ----- */
+* {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f8fafc;
+}
+
+/* ----- SIDEBAR - Premium Glassmorphism ----- */
+.sidebar {
+  background: linear-gradient(145deg, #0f172a 0%, #111827 100%);
+  backdrop-filter: blur(0px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-text {
+  background: linear-gradient(135deg, #E0E7FF, #A5B4FC);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+
+.brand-icon {
+  color: #818cf8;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  color: #cbd5e1;
+}
+
+.nav-link:hover {
+  background: rgba(99, 102, 241, 0.2);
+  color: white;
+  transform: translateX(4px);
+}
+
+.nav-link.active {
+  background: linear-gradient(95deg, #4f46e5, #6366f1);
+  color: white;
+  box-shadow: 0 8px 16px -8px rgba(79, 70, 229, 0.4);
+}
+
+/* ----- STAT CARDS ----- */
+.card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.01);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border-bottom: 3px solid;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+}
+
+.border-accent-1 { border-bottom-color: #3b82f6; }
+.border-accent-2 { border-bottom-color: #8b5cf6; }
+.border-accent-3 { border-bottom-color: #10b981; }
+.border-accent-4 { border-bottom-color: #f59e0b; }
+.border-accent-5 { border-bottom-color: #a855f7; }
+
+.card-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+/* ----- SECTION BOXES ----- */
+.section-box {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eef2ff;
+  transition: box-shadow 0.2s;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  border-left: 4px solid #4f46e5;
+  padding-left: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ----- BUTTONS ----- */
+.btn {
+  background: #4f46e5;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  border: none;
+}
+
+.btn:hover {
+  background: #6366f1;
+  transform: scale(0.97);
+}
+
+.btn-danger {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ----- USER PROFILE DROPDOWN ----- */
+.user-info-box {
+  background: white;
+  padding: 0.35rem 1rem 0.35rem 0.6rem;
+  border-radius: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03), 0 0 0 1px #e2e8f0;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.user-info-box:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background: #fefefe;
+}
+
+.username-label {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.dropdown-content {
+  transform-origin: top right;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  opacity: 0;
+  transform: scale(0.96);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dropdown-content.open {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ----- CALENDAR STYLES ----- */
+.calendar-day {
+  background: #f8fafc;
+  padding: 0.5rem 0;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: 0.1s ease;
+  cursor: pointer;
+}
+
+.calendar-day:hover {
+  background: #e0e7ff;
+  transform: scale(0.96);
+}
+
+.has-reminder {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 600;
+  position: relative;
+}
+
+.has-reminder::after {
+  content: "●";
+  position: absolute;
+  font-size: 0.5rem;
+  top: 2px;
+  right: 6px;
+  color: #8b5cf6;
+}
+
+/* ----- TO-DO LIST STYLES ----- */
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.75rem;
+  background: #f9fafc;
+  margin-bottom: 0.5rem;
+  border-radius: 1rem;
+  transition: all 0.1s;
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* ----- ANIMATIONS ----- */
+.animate-fade-in {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(8px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+/* ----- CUSTOM SCROLLBAR ----- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2ff;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a5b4fc;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #818cf8;
+}
+
+/* ----- RESPONSIVE ENHANCEMENTS ----- */
+@media (max-width: 768px) {
+  .card-value {
+    font-size: 1.5rem;
+  }
+  
+  .section-box {
+    padding: 1rem;
+  }
+  
+  .section-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    gap: 1rem;
+  }
+  
+  .card {
+    padding: 1rem;
+  }
+  
+  .btn, .btn-danger {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}

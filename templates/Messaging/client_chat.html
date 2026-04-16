@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SkillSwap Hub — Direct Messages</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/messaging/client_chat.css') }}" />
+</head>
+<body class="main-body antialiased">
+  <div class="flex min-h-screen">
+    <!-- Mobile header -->
+    <header class="md:hidden flex justify-between items-center p-4 bg-white/80 backdrop-blur-md shadow-sm z-50 w-full fixed top-0 left-0 right-0 border-b border-gray-200">
+      <div class="text-xl font-extrabold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">SkillSwap Hub</div>
+      <button id="mobile-menu-toggle" class="focus:outline-none p-1 rounded-lg hover:bg-gray-100">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Sidebar - Premium Glassmorphism matching dashboard theme -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+      <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+        <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+          <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>SkillSwap Hub</span>
+        </div>
+        <nav class="space-y-2">
+          <a href="{{ url_for('client_profile') }}" class="nav-link"><i class="fas fa-tachometer-alt w-4 h-4 mr-3"></i> Dashboard</a>
+          <a href="{{ url_for('client_info') }}" class="nav-link"><i class="fas fa-user-circle w-4 h-4 mr-3"></i> Personal Info</a>
+          <a href="{{ url_for('client_connections') }}" class="nav-link"><i class="fas fa-users w-4 h-4 mr-3"></i> Connections</a>
+          <a href="{{ url_for('client_matches') }}" class="nav-link"><i class="fas fa-handshake w-4 h-4 mr-3"></i> Skill Matches</a>
+          <a href="{{ url_for('client_requests') }}" class="nav-link"><i class="fas fa-user-plus w-4 h-4 mr-3"></i> Requests</a>
+          <a href="{{ url_for('client_chat') }}" class="nav-link active"><i class="fas fa-comment-dots w-4 h-4 mr-3"></i> Chats</a>
+          <a href="{{ url_for('create_group') }}" class="nav-link"><i class="fas fa-layer-group w-4 h-4 mr-3"></i> Create Group</a>
+          <a href="{{ url_for('global_chat') }}" class="nav-link"><i class="fas fa-globe-americas w-4 h-4 mr-3"></i> Community Chat</a>
+          <a href="{{ url_for('learning_path_generator') }}" class="nav-link group relative overflow-hidden">
+            <i class="fas fa-sparkles w-4 h-4 mr-3 text-indigo-300"></i> AI Learning Path
+            <span class="ml-auto text-[11px] bg-indigo-500/20 text-indigo-200 px-2 py-0.5 rounded-full">AI+</span>
+          </a>
+        </nav>
+        <div class="pt-8 mt-6 border-t border-white/10 text-xs text-gray-400">v2.0 · Secure skill exchange</div>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 md:p-8 mt-16 md:mt-0 overflow-y-auto">
+      <!-- Header Section -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-800">
+            <i class="fas fa-comment-dots text-indigo-500 mr-3"></i>Direct Messages
+          </h1>
+          <p class="text-gray-500 mt-1 text-sm flex items-center gap-1">
+            <i class="fas fa-message text-indigo-400 text-xs"></i> Private conversations with your connections
+          </p>
+        </div>
+        <div class="relative w-full md:w-80">
+          <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+          <input type="text" id="dm-search" placeholder="Search by name or username..." 
+                 class="search-input-modern w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-300 outline-none text-sm transition-all">
+        </div>
+      </div>
+
+      <!-- Chat List Section -->
+      <div class="max-w-4xl mx-auto">
+        <section class="animate-fade-in">
+          <div class="flex items-center mb-5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center mr-3">
+              <i class="fas fa-user-friends text-sm"></i>
+            </div>
+            <h2 class="text-lg font-bold text-slate-800">Active Conversations</h2>
+            <span class="ml-3 text-xs font-medium text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{{ personal_chats|length }}</span>
+          </div>
+          
+          {% if personal_chats %}
+          <div class="space-y-3" id="chat-list-container">
+            {% for user in personal_chats %}
+            <a href="{{ url_for('chat_with_user', username=user.username) }}" 
+               class="chat-card-modern group bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-4 hover:shadow-lg transition-all duration-300"
+               data-name="{{ user.name|lower }} {{ user.username|lower }}"
+               data-username="{{ user.username|lower }}">
+              <div class="relative flex-shrink-0">
+                {% if user.profile_photo %}
+                <img src="{{ url_for('static', filename='uploads/profile_photos/' ~ user.profile_photo) }}" 
+                     alt="{{ user.name }}" class="w-14 h-14 rounded-2xl object-cover ring-2 ring-indigo-100 group-hover:ring-indigo-300 transition-all" />
+                {% else %}
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                  {{ user.name[0]|upper }}
+                </div>
+                {% endif %}
+                <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-white"></div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <p class="text-base font-bold text-slate-800 truncate">{{ user.name }}</p>
+                  {% if user.unread_count > 0 %}
+                  <span class="unread-badge bg-indigo-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">{{ user.unread_count }}</span>
+                  {% endif %}
+                </div>
+                <p class="text-sm text-gray-400 truncate mt-0.5">@{{ user.username }}</p>
+                {% if user.last_message %}
+                <p class="text-xs text-gray-400 truncate mt-1">
+                  <i class="fas fa-reply-all text-[10px] mr-1 opacity-60"></i>{{ user.last_message[:45] }}
+                </p>
+                {% endif %}
+              </div>
+              <div class="flex-shrink-0 text-gray-300 group-hover:text-indigo-400 transition-colors">
+                <i class="fas fa-chevron-right text-sm"></i>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="empty-state-modern bg-white border border-dashed border-gray-200 rounded-2xl p-12 text-center">
+            <div class="empty-icon-wrapper mx-auto mb-4">
+              <i class="fas fa-inbox empty-icon text-4xl text-gray-300"></i>
+            </div>
+            <p class="text-gray-500 font-medium mb-1">No active messages yet</p>
+            <p class="text-sm text-gray-400">Start a conversation by connecting with other users</p>
+            <a href="{{ url_for('client_connections') }}" class="inline-block mt-4 text-indigo-600 text-sm font-medium hover:text-indigo-700 transition">
+              <i class="fas fa-users mr-1"></i> Browse connections →
+            </a>
+          </div>
+          {% endif %}
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+  <script src="{{ url_for('static', filename='js/messaging/client_chat.js') }}" defer></script>
+</body>
+</html>

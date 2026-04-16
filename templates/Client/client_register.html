@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Registration - SkillSwap Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/client/register.css') }}">
+</head>
+
+<body class="register-body">
+  <div class="register-container">
+    <!-- Header -->
+    <div class="register-header">
+      <div class="logo-icon">
+        <i class="fas fa-exchange-alt"></i>
+      </div>
+      <h1 class="register-title">Create Account</h1>
+      <p class="register-subtitle">Join SkillSwap Hub and start your learning journey</p>
+    </div>
+
+    <!-- Registration Form -->
+    <form method="POST" class="register-form" id="registerForm" novalidate>
+      <!-- Personal Information Section -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <i class="fas fa-user-circle"></i>
+          Personal Information
+        </h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-user"></i>
+              Full Name
+            </label>
+            <input type="text" name="name" id="nameInput" required class="form-input" placeholder="Enter your full name">
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-calendar-alt"></i>
+              Age
+            </label>
+            <input type="number" name="age" id="ageInput" required class="form-input" placeholder="Your age" min="18" max="100">
+            <span class="field-error" id="ageError"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-venus-mars"></i>
+              Gender
+            </label>
+            <select name="gender" id="genderSelect" required class="form-input">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="field-error" id="genderError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-id-card"></i>
+              Aadhar Number
+            </label>
+            <input type="text" name="aadhar" id="aadharInput" required class="form-input" placeholder="12-digit Aadhar number" maxlength="12">
+            <span class="field-error" id="aadharError"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Information Section -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <i class="fas fa-address-card"></i>
+          Contact Information
+        </h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-phone-alt"></i>
+              Phone Number
+            </label>
+            <input type="tel" name="phone" id="phoneInput" required class="form-input" placeholder="10-digit mobile number" maxlength="10">
+            <span class="field-error" id="phoneError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-map-marker-alt"></i>
+              Address
+            </label>
+            <input type="text" name="address" id="addressInput" required class="form-input" placeholder="Your full address">
+            <span class="field-error" id="addressError"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Information Section -->
+      <div class="form-section">
+        <h3 class="section-title">
+          <i class="fas fa-lock"></i>
+          Account Information
+        </h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-at"></i>
+              Username
+            </label>
+            <input type="text" name="username" id="usernameInput" required class="form-input" placeholder="Choose a username">
+            <span class="field-error" id="usernameError"></span>
+            <small class="input-hint">Username must be unique and at least 3 characters</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-key"></i>
+              PIN (Password)
+            </label>
+            <input type="password" name="pin" id="pinInput" required class="form-input" placeholder="Enter 4-8 digit PIN">
+            <div class="pin-strength-container">
+              <div class="pin-strength-bar" id="pinStrengthBar"></div>
+            </div>
+            <span class="field-error" id="pinError"></span>
+            <small class="input-hint">PIN must be 4-8 digits long</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Information Section - REDESIGNED CLEANER VERSION -->
+      <div class="form-section skills-section">
+        <h3 class="section-title">
+          <i class="fas fa-code"></i>
+          Skills Information
+        </h3>
+        
+        <div class="skills-container">
+          <!-- Teach Skills Card -->
+          <div class="skills-card">
+            <div class="skills-card-header teach">
+              <i class="fas fa-chalkboard-user"></i>
+              <span>Skills You Can Teach</span>
+            </div>
+            <div class="skills-card-body">
+              <input type="text" name="teach_skills" id="teachSkillsInput" class="form-input skills-input" placeholder="e.g., Python, JavaScript, React">
+              <div class="skills-tags-container" id="teachSkillsTags"></div>
+              <small class="input-hint">Type a skill and press Enter or comma to add</small>
+            </div>
+          </div>
+
+          <!-- Learn Skills Card -->
+          <div class="skills-card">
+            <div class="skills-card-header learn">
+              <i class="fas fa-graduation-cap"></i>
+              <span>Skills You Want to Learn</span>
+            </div>
+            <div class="skills-card-body">
+              <input type="text" name="learn_skills" id="learnSkillsInput" class="form-input skills-input" placeholder="e.g., Data Science, Machine Learning">
+              <div class="skills-tags-container" id="learnSkillsTags"></div>
+              <small class="input-hint">Type a skill and press Enter or comma to add</small>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Hidden fields to store actual values -->
+        <input type="hidden" name="teach_skills_hidden" id="teachSkillsHidden">
+        <input type="hidden" name="learn_skills_hidden" id="learnSkillsHidden">
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <i class="fas fa-user-plus"></i>
+        Register Account
+      </button>
+
+      <p class="login-link">
+        Already have an account? 
+        <a href="{{ url_for('client_login') }}">Login here</a>
+      </p>
+    </form>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification hidden">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Registration successful!</span>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/client/register.js') }}"></script>
+</body>
+
+</html>

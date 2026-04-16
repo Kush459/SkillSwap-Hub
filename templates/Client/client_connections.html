@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap Hub — My Connections</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/client/connection.css') }}" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="main-body">
+    <div class="flex min-h-screen">
+        <!-- Mobile Header -->
+        <header class="md:hidden flex justify-between items-center p-4 bg-white/80 backdrop-blur-md shadow-sm z-50 w-full fixed top-0 left-0 right-0 border-b border-gray-200">
+            <div class="text-xl font-extrabold bg-gradient-to-r from-indigo-700 to-indigo-500 bg-clip-text text-transparent">SkillSwap Hub</div>
+            <button id="mobile-menu-toggle" class="focus:outline-none p-2 rounded-full hover:bg-gray-100 transition">
+                <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Premium Sidebar -->
+        <div id="mobile-sidebar" class="fixed inset-0 z-40 bg-gray-900 w-72 h-screen transform -translate-x-full transition-transform duration-300 ease-in-out md:relative md:translate-x-0 md:block shadow-2xl">
+            <aside class="w-72 px-5 py-8 space-y-7 sidebar h-full overflow-y-auto">
+                <div class="flex items-center space-x-2 text-2xl font-extrabold brand-text">
+                    <svg class="w-7 h-7 brand-icon" fill="currentColor" viewBox="0 0 24 24" stroke="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                    <span>SkillSwap Hub</span>
+                </div>
+                <nav class="space-y-2">
+                    <a href="{{ url_for('client_profile') }}" class="nav-link" data-url="{{ url_for('client_profile') }}"><i data-lucide="layout-dashboard" class="w-4 h-4 mr-3"></i> Dashboard</a>
+                    <a href="{{ url_for('client_info') }}" class="nav-link" data-url="{{ url_for('client_info') }}"><i data-lucide="user-circle-2" class="w-4 h-4 mr-3"></i> Personal Info</a>
+                    <a href="{{ url_for('client_connections') }}" class="nav-link active" data-url="{{ url_for('client_connections') }}"><i data-lucide="users" class="w-4 h-4 mr-3"></i> Connections</a>
+                    <a href="{{ url_for('client_matches') }}" class="nav-link" data-url="{{ url_for('client_matches') }}"><i data-lucide="git-pull-request" class="w-4 h-4 mr-3"></i> Skill Matches</a>
+                    <a href="{{ url_for('client_requests') }}" class="nav-link" data-url="{{ url_for('client_requests') }}"><i data-lucide="handshake" class="w-4 h-4 mr-3"></i> Requests</a>
+                    <a href="{{ url_for('client_chat') }}" class="nav-link" data-url="{{ url_for('client_chat') }}"><i data-lucide="message-circle" class="w-4 h-4 mr-3"></i> Chats</a>
+                    <a href="{{ url_for('create_group') }}" class="nav-link" data-url="{{ url_for('create_group') }}"><i data-lucide="plus-circle" class="w-4 h-4 mr-3"></i> Create Group</a>
+                    <a href="{{ url_for('global_chat') }}" class="nav-link" data-url="{{ url_for('global_chat') }}"><i data-lucide="globe-2" class="w-4 h-4 mr-3"></i> Community Chat</a>
+                    <a href="{{ url_for('learning_path_generator') }}" class="nav-link" data-url="{{ url_for('learning_path_generator') }}">
+                        <i data-lucide="sparkles" class="w-4 h-4 mr-3 text-indigo-300"></i> AI Learning Path
+                        <span class="ml-auto text-[10px] bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded-full">AI</span>
+                    </a>
+                </nav>
+                <div class="pt-8 mt-6 border-t border-white/10 text-xs text-gray-400">v2.0 · Secure skill exchange</div>
+            </aside>
+        </div>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10 mt-16 md:mt-0 overflow-y-auto">
+            <div id="client-info" data-username="{{ client.username }}"></div>
+            
+            <!-- Header Section -->
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center">
+                        <i data-lucide="users" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="page-title">My Connections</h1>
+                        <p class="dashboard-subtitle">Connect, collaborate, and grow your skill network</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Summary -->
+            <div class="stats-grid mb-8">
+                <div class="stat-card">
+                    <div class="stat-icon bg-indigo-100">
+                        <i data-lucide="user-plus" class="w-5 h-5 text-indigo-600"></i>
+                    </div>
+                    <div>
+                        <p class="stat-label">Total Connections</p>
+                        <p class="stat-value">{{ connections|length }}</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green-100">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-green-600"></i>
+                    </div>
+                    <div>
+                        <p class="stat-label">Active Connections</p>
+                        <p class="stat-value">{{ connections|selectattr('is_blocked', 'equalto', false)|list|length }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connections List -->
+            <div class="section-box">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="section-title">
+                        <i data-lucide="users" class="inline w-5 h-5 mr-2 text-indigo-500"></i>
+                        Your Network
+                    </h2>
+                    <span class="badge">{{ connections|length }} contacts</span>
+                </div>
+
+                {% if connections %}
+                <div class="connections-grid">
+                    {% for conn in connections %}
+                    {% set other_user = conn.receiver_username if conn.sender_username == client.username else conn.sender_username %}
+                    <div class="connection-card" data-username="{{ other_user }}">
+                        <div class="connection-avatar">
+                            <div class="avatar-initial">{{ other_user[0]|upper }}</div>
+                            <div class="connection-status {{ 'blocked' if conn.is_blocked else 'active' }}"></div>
+                        </div>
+                        <div class="connection-info">
+                            <h3 class="connection-name">{{ other_user }}</h3>
+                            <p class="connection-role">
+                                {% if conn.is_blocked %}
+                                <span class="status-badge blocked">Blocked</span>
+                                {% else %}
+                                <span class="status-badge connected">Connected</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="connection-actions">
+                            {% if conn.is_blocked %}
+                            <form action="{{ url_for('unblock_user_route', username=other_user) }}" method="post" class="action-form">
+                                <button type="submit" class="action-btn unblock-btn">
+                                    <i data-lucide="unlock" class="w-4 h-4"></i>
+                                    <span>Unblock</span>
+                                </button>
+                            </form>
+                            {% else %}
+                            <button class="action-btn chat-btn" onclick="window.location.href='{{ url_for('client_chat') }}?user={{ other_user }}'">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Message</span>
+                            </button>
+                            <button class="action-btn block-btn open-block-modal" data-username="{{ other_user }}" data-url="{{ url_for('block_user_route', username=other_user) }}">
+                                <i data-lucide="ban" class="w-4 h-4"></i>
+                                <span>Block</span>
+                            </button>
+                            <button class="action-btn remove-btn open-remove-modal" data-username="{{ other_user }}" data-url="{{ url_for('remove_match', username=other_user) }}">
+                                <i data-lucide="user-minus" class="w-4 h-4"></i>
+                                <span>Remove</span>
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">
+                        <i data-lucide="users" class="w-16 h-16 text-gray-300"></i>
+                    </div>
+                    <h3 class="empty-title">No connections yet</h3>
+                    <p class="empty-text">Start building your network by connecting with other skill enthusiasts.</p>
+                    <a href="{{ url_for('client_matches') }}" class="empty-btn">Find Connections →</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Remove Match Confirmation Modal -->
+            <div id="remove-match-modal" class="modal-overlay hidden">
+                <div class="modal-container">
+                    <div class="modal-icon error">
+                        <i data-lucide="user-minus" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="modal-title">Remove Connection?</h3>
+                    <p class="modal-message">Are you sure you want to remove this connection? You'll need to send a new request to connect again.</p>
+                    <div class="modal-actions">
+                        <button id="cancel-remove" class="modal-btn cancel">Cancel</button>
+                        <form id="confirm-remove-form" method="post">
+                            <button type="submit" class="modal-btn danger">Remove</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block User Confirmation Modal -->
+            <div id="block-user-modal" class="modal-overlay hidden">
+                <div class="modal-container">
+                    <div class="modal-icon warning">
+                        <i data-lucide="ban" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="modal-title">Block User?</h3>
+                    <p class="modal-message">This user won't be able to message you or send connection requests. You can unblock them anytime from your connections list.</p>
+                    <div class="modal-actions">
+                        <button id="cancel-block" class="modal-btn cancel">Cancel</button>
+                        <form id="confirm-block-form" method="post">
+                            <button type="submit" class="modal-btn danger">Block User</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Toast -->
+            <div id="success-toast" class="toast hidden">
+                <div class="toast-content">
+                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                    <span id="toast-message">Action completed successfully!</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="{{ url_for('static', filename='js/client/connection.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Active & Inactive Clients - SkillSwap Hub Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* === Active & Inactive Clients Page - SkillSwap Hub Premium Theme === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.admin-body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            overflow-x: hidden;
+        }
+
+        /* === Sidebar Styles === */
+        .sidebar {
+            background: linear-gradient(145deg, #0f172a 0%, #111827 100%);
+            backdrop-filter: blur(10px);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            z-index: 100;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 3px;
+        }
+
+        .sidebar-header {
+            padding: 32px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .brand i {
+            color: #818cf8;
+            font-size: 1.75rem;
+        }
+
+        .brand-text {
+            background: linear-gradient(135deg, #E0E7FF 0%, #A5B4FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 0 16px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #cbd5e1;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(79, 70, 229, 0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav-link.logout {
+            margin-top: 20px;
+            color: #f87171;
+        }
+
+        .nav-link.logout:hover {
+            background: rgba(248, 113, 113, 0.1);
+            color: #f87171;
+        }
+
+        /* === Main Content === */
+        .main-content {
+            margin-left: 280px;
+            padding: 32px;
+            min-height: 100vh;
+        }
+
+        /* === Top Bar === */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .page-title i {
+            background: none;
+            -webkit-text-fill-color: #4f46e5;
+            margin-right: 12px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        /* === Search Section === */
+        .search-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 24px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(203, 213, 225, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .search-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-title i {
+            color: #4f46e5;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 16px 12px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+            background: white;
+        }
+
+        /* === Stats Grid === */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-summary-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(203, 213, 225, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-summary-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-summary-icon.active {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            color: #16a34a;
+        }
+
+        .stat-summary-icon.inactive {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #dc2626;
+        }
+
+        .stat-summary-icon i {
+            font-size: 1.75rem;
+        }
+
+        .stat-summary-info {
+            flex: 1;
+        }
+
+        .stat-summary-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .stat-summary-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* === Clients Grid === */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 24px;
+        }
+
+        .client-section-card {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid rgba(203, 213, 225, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .client-section-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            font-size: 1.25rem;
+        }
+
+        .section-title.active i {
+            color: #10b981;
+        }
+
+        .section-title.inactive i {
+            color: #ef4444;
+        }
+
+        .count-badge {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .count-badge.active {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .count-badge.inactive {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* === Table Styles === */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .client-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .client-table thead tr {
+            background: #f8fafc;
+        }
+
+        .client-table th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .client-table th i {
+            color: #4f46e5;
+            margin-right: 6px;
+            font-size: 0.7rem;
+        }
+
+        .client-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+            font-size: 0.875rem;
+        }
+
+        .client-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .client-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* === Status Badges === */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .status-badge.active {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-badge.inactive {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* === Username Cell === */
+        .username-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar-small {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+
+        /* === Empty State === */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        /* === Mobile Header === */
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 99;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-header .brand-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #E0E7FF 0%, #A5B4FC 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .mobile-menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: #1e293b;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 98;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* === Toast Notification === */
+        .toast-notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1e293b;
+            border-left: 4px solid #10b981;
+            padding: 12px 20px;
+            border-radius: 12px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .toast-notification.hidden {
+            display: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* === Animations === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .client-section-card {
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        /* === Responsive === */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 80px 16px 24px 16px;
+            }
+
+            .mobile-header {
+                display: flex;
+            }
+
+            .clients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .client-table th,
+            .client-table td {
+                padding: 10px 12px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-body">
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="brand-text">
+            <i class="fas fa-crown"></i>
+            <span>SkillAdmin</span>
+        </div>
+        <button id="mobileMenuBtn" class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <i class="fas fa-crown"></i>
+                <span class="brand-text">SkillAdmin</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{ url_for('admin_clients') }}" class="nav-link">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="{{ url_for('client_status') }}" class="nav-link active">
+                <i class="fas fa-user-check"></i>
+                <span>Client Status</span>
+            </a>
+            <a href="{{ url_for('recent_client_activities') }}" class="nav-link">
+                <i class="fas fa-history"></i>
+                <span>Client Logs</span>
+            </a>
+            <a href="{{ url_for('admin_support') }}" class="nav-link">
+                <i class="fas fa-headset"></i>
+                <span>Support</span>
+            </a>
+            {% if session.admin_role == 'administrator' %}
+            <a href="{{ url_for('add_new_admin') }}" class="nav-link">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Admin</span>
+            </a>
+            <a href="{{ url_for('admin_logs') }}" class="nav-link">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Admin Logs</span>
+            </a>
+            {% endif %}
+            <a href="{{ url_for('admin_logout') }}" class="nav-link logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-user-check"></i>
+                    Active & Inactive Clients
+                </h1>
+                <p class="page-subtitle">Monitor client activity and status</p>
+            </div>
+        </div>
+
+        <!-- Stats Summary -->
+        <div class="stats-grid">
+            <div class="stat-summary-card">
+                <div class="stat-summary-icon active">
+                    <i class="fas fa-circle"></i>
+                </div>
+                <div class="stat-summary-info">
+                    <p class="stat-summary-label">Active Clients</p>
+                    <p class="stat-summary-value">{{ active_clients|length }}</p>
+                </div>
+            </div>
+            <div class="stat-summary-card">
+                <div class="stat-summary-icon inactive">
+                    <i class="fas fa-circle"></i>
+                </div>
+                <div class="stat-summary-info">
+                    <p class="stat-summary-label">Inactive Clients</p>
+                    <p class="stat-summary-value">{{ inactive_clients|length }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-card">
+            <h3 class="search-title">
+                <i class="fas fa-search"></i>
+                Search Clients
+            </h3>
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Search by username..."
+                    class="search-input">
+            </div>
+        </div>
+
+        <!-- Clients Grid -->
+        <div class="clients-grid">
+            <!-- Active Clients Section -->
+            <div class="client-section-card">
+                <div class="section-header">
+                    <h3 class="section-title active">
+                        <i class="fas fa-circle" style="color: #10b981; font-size: 0.75rem;"></i>
+                        Active Clients
+                    </h3>
+                    <span class="count-badge active">
+                        <i class="fas fa-user"></i> {{ active_clients|length }} active
+                    </span>
+                </div>
+                <div class="table-responsive">
+                    <table class="client-table" id="activeTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user"></i> Username</th>
+                                <th><i class="fas fa-clock"></i> Last Activity</th>
+                                <th><i class="fas fa-flag-checkered"></i> Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in active_clients %}
+                            <tr>
+                                <td>
+                                    <div class="username-cell">
+                                        <div class="avatar-small">{{ client.username[0]|upper }}</div>
+                                        <span>{{ client.username }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if client.last_active %}
+                                    <i class="fas fa-calendar-alt" style="color: #64748b; margin-right: 6px;"></i>
+                                    {{ client.last_active.strftime('%d %b %Y, %I:%M %p') }}
+                                    {% else %}
+                                    <span class="text-gray-500">No Activity</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="status-badge active">
+                                        <i class="fas fa-circle"></i> Active
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% if not active_clients %}
+                    <div class="empty-state">
+                        <i class="fas fa-user-friends"></i>
+                        <p>No active clients found</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Inactive Clients Section -->
+            <div class="client-section-card">
+                <div class="section-header">
+                    <h3 class="section-title inactive">
+                        <i class="fas fa-circle" style="color: #ef4444; font-size: 0.75rem;"></i>
+                        Inactive Clients
+                    </h3>
+                    <span class="count-badge inactive">
+                        <i class="fas fa-user-slash"></i> {{ inactive_clients|length }} inactive
+                    </span>
+                </div>
+                <div class="table-responsive">
+                    <table class="client-table" id="inactiveTable">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-user"></i> Username</th>
+                                <th><i class="fas fa-calendar-plus"></i> Registered On</th>
+                                <th><i class="fas fa-flag-checkered"></i> Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in inactive_clients %}
+                            <tr>
+                                <td>
+                                    <div class="username-cell">
+                                        <div class="avatar-small">{{ client.username[0]|upper }}</div>
+                                        <span>{{ client.username }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if client.created_at %}
+                                    <i class="fas fa-calendar-alt" style="color: #64748b; margin-right: 6px;"></i>
+                                    {{ client.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                    {% else %}
+                                    <span class="text-gray-500">Unknown</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="status-badge inactive">
+                                        <i class="fas fa-circle"></i> Inactive
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% if not inactive_clients %}
+                    <div class="empty-state">
+                        <i class="fas fa-user-friends"></i>
+                        <p>No inactive clients found</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification hidden">
+        <i class="fas fa-info-circle"></i>
+        <span id="toastMessage">Filter applied</span>
+    </div>
+
+    <script>
+        // === Active & Inactive Clients Page - SkillSwap Hub Premium Theme ===
+
+        // Mobile menu functionality
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                sidebar.classList.add('mobile-open');
+                overlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('mobile-open');
+                overlay.classList.remove('show');
+                document.body.style.overflow = '';
+            });
+        }
+
+        // Close sidebar on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('mobile-open');
+                overlay.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Toast notification function
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        function showToast(message, isError = false) {
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+
+            if (isError) {
+                toast.style.borderLeftColor = '#ef4444';
+                toast.querySelector('i').className = 'fas fa-exclamation-circle';
+                toast.querySelector('i').style.color = '#ef4444';
+            } else {
+                toast.style.borderLeftColor = '#10b981';
+                toast.querySelector('i').className = 'fas fa-check-circle';
+                toast.querySelector('i').style.color = '#10b981';
+            }
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Filter table function
+        function filterTable() {
+            const input = document.getElementById("searchInput");
+            const filter = input.value.toLowerCase().trim();
+            const tables = ["activeTable", "inactiveTable"];
+            let activeCount = 0;
+            let inactiveCount = 0;
+
+            tables.forEach((tableId) => {
+                const table = document.getElementById(tableId);
+                if (!table) return;
+
+                const rows = table.getElementsByTagName("tr");
+                let visibleCount = 0;
+
+                for (let i = 1; i < rows.length; i++) {
+                    const usernameCell = rows[i].getElementsByTagName("td")[0];
+                    if (usernameCell) {
+                        const username = usernameCell.innerText.toLowerCase();
+                        if (username.includes(filter)) {
+                            rows[i].style.display = "";
+                            visibleCount++;
+                        } else {
+                            rows[i].style.display = "none";
+                        }
+                    }
+                }
+
+                if (tableId === "activeTable") {
+                    activeCount = visibleCount;
+                } else {
+                    inactiveCount = visibleCount;
+                }
+            });
+
+            // Update count badges
+            const activeBadge = document.querySelector('.count-badge.active');
+            const inactiveBadge = document.querySelector('.count-badge.inactive');
+
+            if (activeBadge) {
+                activeBadge.innerHTML = `<i class="fas fa-user"></i> ${activeCount} active`;
+            }
+            if (inactiveBadge) {
+                inactiveBadge.innerHTML = `<i class="fas fa-user-slash"></i> ${inactiveCount} inactive`;
+            }
+
+            // Show toast if filter is applied
+            if (filter.length > 0) {
+                // Optional: show toast only on first filter
+                if (!window.filterApplied) {
+                    showToast(`Showing results for: "${filter}"`);
+                    window.filterApplied = true;
+                    setTimeout(() => { window.filterApplied = false; }, 2000);
+                }
+            }
+        }
+
+        // Add debounce to search input for better performance
+        let debounceTimer;
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            const originalFilterTable = filterTable;
+            window.filterTable = function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    originalFilterTable();
+                }, 300);
+            };
+        }
+
+        // Animation on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fade in animation for cards
+            const cards = document.querySelectorAll('.stat-summary-card, .search-card, .client-section-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease';
+
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            console.log('Client Status page loaded successfully!');
+        });
+
+        // Add hover effect to table rows
+        document.querySelectorAll('.client-table tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body>
+
+</html>
